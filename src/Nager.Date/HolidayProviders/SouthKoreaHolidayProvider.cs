@@ -309,7 +309,9 @@ namespace Nager.Date.HolidayProviders
                 return month;
             }
 
-            if (leapMonth < month)
+            // GetLeapMonth returns the position of the leap month in the year (2 to 13),
+            // so a regular month at that position or later is one further along
+            if (leapMonth <= month)
             {
                 return ++month;
             }

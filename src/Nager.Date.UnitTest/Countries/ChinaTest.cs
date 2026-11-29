@@ -63,6 +63,18 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2006, 10, 6, "Mid-Autumn Festival")] // leap 7th month
+        [DataRow(2012, 6, 23, "Dragon Boat Festival")] // leap 4th month
+        [DataRow(2020, 6, 25, "Dragon Boat Festival")] // leap 4th month
+        public void ChecksHolidayInTheMonthAfterALeapMonth(int year, int month, int day, string englishName)
+        {
+            var publicHolidays = HolidaySystem.GetHolidays(year, CountryCode.CN).ToArray();
+            var isHolidayAvailable = publicHolidays.Any(o => o.Date == new DateTime(year, month, day) && o.EnglishName == englishName);
+
+            Assert.IsTrue(isHolidayAvailable);
+        }
+
+        [TestMethod]
         [DataRow(2018, 10, 8, false)]
         [DataRow(2018, 10, 9, false)]
         [DataRow(2018, 10, 10, false)]
