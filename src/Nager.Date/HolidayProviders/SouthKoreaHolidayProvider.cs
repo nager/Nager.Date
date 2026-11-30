@@ -227,15 +227,15 @@ namespace Nager.Date.HolidayProviders
             {
                 var leapMonth = koreanCalendar.GetLeapMonth(year);
 
-                var lunarNewYear1 = koreanCalendar.ToDateTime(year, this.MoveMonth(1, leapMonth), 1, 0, 0, 0, 0); //Has substitute holiday
+                var lunarNewYear1 = koreanCalendar.ToGregorianDate(year, 1, 1); //Has substitute holiday
                 lunarNewYear1 = lunarNewYear1.Shift(saturday => saturday, sunday => sunday.AddDays(1));
 
                 var lunarNewYear2 = lunarNewYear1.AddDays(+1).Shift(saturday => saturday, sunday => sunday.AddDays(1));
                 var lunarNewYear3 = lunarNewYear1.AddDays(-1).Shift(saturday => saturday, sunday => sunday.AddDays(-1));
 
-                var buddhaBday = koreanCalendar.ToDateTime(year, this.MoveMonth(4, leapMonth), 8, 0, 0, 0, 0);
+                var buddhaBday = koreanCalendar.ToGregorianDate(year, 4, 8);
 
-                var chuseok1 = koreanCalendar.ToDateTime(year, this.MoveMonth(8, leapMonth), 14, 0, 0, 0, 0); //Has substitute holiday
+                var chuseok1 = koreanCalendar.ToGregorianDate(year, 8, 14); //Has substitute holiday
                 chuseok1 = chuseok1.Shift(saturday => saturday, sunday => sunday.AddDays(1));
                 var chuseok2 = chuseok1.AddDays(+1).Shift(saturday => saturday, sunday => sunday.AddDays(1));
                 var chuseok3 = chuseok2.AddDays(+1).Shift(saturday => saturday, sunday => sunday.AddDays(1));
@@ -300,23 +300,6 @@ namespace Nager.Date.HolidayProviders
             }
 
             return [.. holidaySpecifications];
-        }
-
-        private int MoveMonth(int month, int leapMonth)
-        {
-            if (leapMonth == 0)
-            {
-                return month;
-            }
-
-            // GetLeapMonth returns the position of the leap month in the year (2 to 13),
-            // so a regular month at that position or later is one further along
-            if (leapMonth <= month)
-            {
-                return ++month;
-            }
-
-            return month;
         }
 
         /// <inheritdoc/>

@@ -1,3 +1,4 @@
+using Nager.Date.Extensions;
 using Nager.Date.Models;
 using Nager.Date.ReligiousProviders;
 using System;
@@ -134,13 +135,13 @@ namespace Nager.Date.HolidayProviders
                 //https://github.com/dotnet/coreclr/blob/master/src/mscorlib/shared/System/Globalization/ChineseLunisolarCalendar.cs
 
                 var leapMonth = chineseCalendar.GetLeapMonth(year);
-                var lunarNewYearDay = chineseCalendar.ToDateTime(year, this.MoveMonth(1, leapMonth), 1, 0, 0, 0, 0);
-                var secondLunarNewYearDay = chineseCalendar.ToDateTime(year, this.MoveMonth(1, leapMonth), 2, 0, 0, 0, 0);
-                var thirdLunarNewYearDay = chineseCalendar.ToDateTime(year, this.MoveMonth(1, leapMonth), 3, 0, 0, 0, 0);
-                var buddhasBirthdayDay = chineseCalendar.ToDateTime(year, this.MoveMonth(4, leapMonth), 8, 0, 0, 0, 0);
-                var dragonBoatFestivalDay = chineseCalendar.ToDateTime(year, this.MoveMonth(5, leapMonth), 5, 0, 0, 0, 0);
-                var followingTheMidAutumnFestivalDay = chineseCalendar.ToDateTime(year, this.MoveMonth(8, leapMonth), 16, 0, 0, 0, 0);
-                var chungYeungFestivalDay = chineseCalendar.ToDateTime(year, this.MoveMonth(9, leapMonth), 9, 0, 0, 0, 0);
+                var lunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 1);
+                var secondLunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 2);
+                var thirdLunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 3);
+                var buddhasBirthdayDay = chineseCalendar.ToGregorianDate(year, 4, 8);
+                var dragonBoatFestivalDay = chineseCalendar.ToGregorianDate(year, 5, 5);
+                var followingTheMidAutumnFestivalDay = chineseCalendar.ToGregorianDate(year, 8, 16);
+                var chungYeungFestivalDay = chineseCalendar.ToGregorianDate(year, 9, 9);
 
                 chingMingFestivalDate = new DateTime(year, 4, 5);
                 if (leapMonth != 4)
@@ -252,23 +253,6 @@ namespace Nager.Date.HolidayProviders
             holidaySpecifications.Add(easterMonday);
 
             return [.. holidaySpecifications];
-        }
-
-        private int MoveMonth(int month, int leapMonth)
-        {
-            if (leapMonth == 0)
-            {
-                return month;
-            }
-
-            // GetLeapMonth returns the position of the leap month in the year (2 to 13),
-            // so a regular month at that position or later is one further along
-            if (leapMonth <= month)
-            {
-                return ++month;
-            }
-
-            return month;
         }
 
         /// <inheritdoc/>

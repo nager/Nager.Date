@@ -1,3 +1,4 @@
+using Nager.Date.Extensions;
 using Nager.Date.Models;
 using System;
 using System.Collections.Generic;
@@ -64,10 +65,9 @@ namespace Nager.Date.HolidayProviders
                 //LunisolarCalendar .net implementation only valid are between 1901 and 2100, inclusive.
                 //https://github.com/dotnet/coreclr/blob/master/src/mscorlib/shared/System/Globalization/ChineseLunisolarCalendar.cs
 
-                var leapMonth = chineseCalendar.GetLeapMonth(year);
-                var springFestival = chineseCalendar.ToDateTime(year, this.MoveMonth(1, leapMonth), 1, 0, 0, 0, 0);
-                var dragonBoatFestival = chineseCalendar.ToDateTime(year, this.MoveMonth(5, leapMonth), 5, 0, 0, 0, 0);
-                var midAutumnFestival = chineseCalendar.ToDateTime(year, this.MoveMonth(8, leapMonth), 15, 0, 0, 0, 0);
+                var springFestival = chineseCalendar.ToGregorianDate(year, 1, 1);
+                var dragonBoatFestival = chineseCalendar.ToGregorianDate(year, 5, 5);
+                var midAutumnFestival = chineseCalendar.ToGregorianDate(year, 8, 15);
 
                 holidaySpecifications.Add(new HolidaySpecification
                 {
@@ -96,23 +96,6 @@ namespace Nager.Date.HolidayProviders
             }
 
             return holidaySpecifications;
-        }
-
-        private int MoveMonth(int month, int leapMonth)
-        {
-            if (leapMonth == 0)
-            {
-                return month;
-            }
-
-            // GetLeapMonth returns the position of the leap month in the year (2 to 13),
-            // so a regular month at that position or later is one further along
-            if (leapMonth <= month)
-            {
-                return ++month;
-            }
-
-            return month;
         }
 
         /// <inheritdoc/>
