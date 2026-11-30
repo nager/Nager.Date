@@ -14,39 +14,40 @@ namespace Nager.Date.ReligiousProviders
         /// <inheritdoc/>
         public DateTime EasterSunday(int year)
         {
-            var daysToAddForGregorianCalendar = year switch
+            return _cache.GetOrAdd(year, static y =>
             {
-                int y when (y >= 1583 && y <= 1699) => 10,
-                int y when (y >= 1700 && y <= 1799) => 11,
-                int y when (y >= 1800 && y <= 1899) => 12,
-                int y when (y >= 1900 && y <= 2099) => 13,
-                int y when (y >= 2100 && y <= 2199) => 14,
-                int y when (y >= 2200 && y <= 2299) => 15,
-                int y when (y >= 2300 && y <= 2499) => 16,
-                int y when (y >= 2500 && y <= 2599) => 17,
-                int y when (y >= 2600 && y <= 2699) => 18,
-                int y when (y >= 2700 && y <= 2899) => 19,
-                int y when (y >= 2900 && y <= 2999) => 20,
-                int y when (y >= 3000 && y <= 3099) => 21,
-                int y when (y >= 3100 && y <= 3299) => 22,
-                int y when (y >= 3300 && y <= 3399) => 23,
-                _ => 0,
-            };
-
-            return _cache.GetOrAdd(year, y =>
-            {
-                var a = y % 19;
-                var b = y % 7;
-                var c = y % 4;
-
-                var d = (19 * a + 15) % 30;
-                var e = (2 * c + 4 * b - d + 34) % 7;
-
-                var month = (int)Math.Floor((d + e + 114.0) / 31);
-                var day = ((d + e + 114) % 31) + 1;
-
-                return new DateTime(y, month, day).AddDays(daysToAddForGregorianCalendar);
+                var julianEasterSunday = CalculateJulianEasterSunday(y);
+                return julianEasterSunday.AddDays(GetJulianToGregorianOffset(y));
             });
+        }
+
+        /// <summary>
+        /// Calculates Easter Sunday in the Julian calendar (Meeus' Julian algorithm)
+        /// </summary>
+        /// <remarks>The returned date holds the Julian day and month, not a Gregorian date</remarks>
+        private static DateTime CalculateJulianEasterSunday(int year)
+        {
+            var goldenNumberIndex = year % 19;
+            var dayOfWeekIndex = year % 7;
+            var leapYearIndex = year % 4;
+
+            var daysToPaschalFullMoon = (19 * goldenNumberIndex + 15) % 30;
+            var daysToNextSunday = (2 * leapYearIndex + 4 * dayOfWeekIndex - daysToPaschalFullMoon + 34) % 7;
+
+            var dayOffset = daysToPaschalFullMoon + daysToNextSunday + 114;
+            var month = dayOffset / 31;
+            var day = dayOffset % 31 + 1;
+
+            return new DateTime(year, month, day);
+        }
+
+        /// <summary>
+        /// Number of days the Julian calendar is behind the Gregorian calendar
+        /// </summary>
+        /// <remarks>12 days in 1800-1899, 13 days in 1900-2099, 14 days in 2100-2199, ...</remarks>
+        private static int GetJulianToGregorianOffset(int year)
+        {
+            return year / 100 - year / 400 - 2;
         }
 
         /// <inheritdoc />
