@@ -49,9 +49,8 @@ namespace Nager.Date.HolidayProviders
                 { "ES-NC", "Chartered Community of Navarre" },
                 { "ES-PV", "Basque Country" },
                 { "ES-VC", "Valencian Community" },
-                //Not a community
-                //{ "ES-CE", "Ceuta" },
-                //{ "ES-ML", "Melilla" },
+                //{ "ES-CE", "Ceuta" }, //Not a community
+                //{ "ES-ML", "Melilla" }, //Not a community
             };
         }
 
@@ -86,14 +85,6 @@ namespace Nager.Date.HolidayProviders
                 },
                 new HolidaySpecification
                 {
-                    Id = "ALLSAINTSDAY-01",
-                    Date = new DateTime(year, 11, 1),
-                    EnglishName = "All Saints Day",
-                    LocalName = "Día de todos los Santos",
-                    HolidayTypes = HolidayTypes.Public,
-                },
-                new HolidaySpecification
-                {
                     Id = "CONSTITUTIONDAY-01",
                     Date = new DateTime(year, 12, 6),
                     EnglishName = "Constitution Day",
@@ -116,6 +107,8 @@ namespace Nager.Date.HolidayProviders
             holidaySpecifications.AddIfNotNull(this.EasterMonday(year));
             holidaySpecifications.AddIfNotNull(this.MaundyThursday(year));
             holidaySpecifications.AddIfNotNull(this.Assumption(year));
+            holidaySpecifications.AddIfNotNull(this.AssumptionSubstituteMonday(year));
+            holidaySpecifications.AddIfNotNull(this.AssumptionSubstituteOtherDay(year));
             holidaySpecifications.AddIfNotNull(this.CarnivalTuesday(year));
             holidaySpecifications.AddIfNotNull(this.CastileAndLeonDay(year));
             holidaySpecifications.AddIfNotNull(this.DayOfAndalucia(year));
@@ -139,6 +132,10 @@ namespace Nager.Date.HolidayProviders
             holidaySpecifications.AddIfNotNull(this.StJosephsDay(year));
             holidaySpecifications.AddIfNotNull(this.StStephensDay(year));
             holidaySpecifications.AddIfNotNull(this.WhitMonday(year));
+            holidaySpecifications.AddIfNotNull(this.AllSaintsDay(year));
+            holidaySpecifications.AddIfNotNull(this.AllSaintsDaySubstituteMonday(year));
+            holidaySpecifications.AddIfNotNull(this.ConstitutionDaySubstituteMonday(year));
+            holidaySpecifications.AddIfNotNull(this.FirstBasqueGovernmentAnniversary(year));
 
             return holidaySpecifications;
         }
@@ -184,7 +181,14 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification EasterMonday(int year)
         {
-            return this._catholicProvider.EasterMonday("Lunes de Pascua", year).SetSubdivisionCodes("ES-CT", "ES-IB", "ES-RI", "ES-NC", "ES-PV", "ES-VC");
+            switch (year)
+            {
+                case 2026:
+                    //BOE-A-2025-21667
+                    return this._catholicProvider.EasterMonday("Lunes de Pascua", year).SetSubdivisionCodes("ES-CM", "ES-CT", "ES-IB", "ES-RI", "ES-NC", "ES-PV", "ES-VC");
+                default:
+                    return this._catholicProvider.EasterMonday("Lunes de Pascua", year).SetSubdivisionCodes("ES-CT", "ES-IB", "ES-RI", "ES-NC", "ES-PV", "ES-VC");
+            }
         }
 
         private HolidaySpecification CorpusChristi(int year)
@@ -319,6 +323,14 @@ namespace Nager.Date.HolidayProviders
                 case 2023:
                     subdivisionCodes = ["ES-MD"];
                     break;
+                case 2026:
+                    //BOE-A-2025-21667
+                    subdivisionCodes = ["ES-GA", "ES-MC", "ES-NC", "ES-PV", "ES-VC"];
+                    break;
+                case 2027:
+                    //BOE-A-2026-21254
+                    subdivisionCodes = ["ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-VC"];
+                    break;
                 default:
                     //Not a Holiday in this year
                     return null;
@@ -382,6 +394,13 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification StStephensDay(int year)
         {
+            string[] subdivisionCodes = year switch
+            {
+                //BOE-A-2025-21667
+                2026 => ["ES-CT", "ES-IB"],
+                _ => ["ES-CT"]
+            };
+
             return new HolidaySpecification
             {
                 Id = "STSTEPHENSDAY-01",
@@ -389,7 +408,7 @@ namespace Nager.Date.HolidayProviders
                 EnglishName = "St. Stephen's Day",
                 LocalName = "Feast of Saint Stephen",
                 HolidayTypes = HolidayTypes.Public,
-                SubdivisionCodes = ["ES-CT"]
+                SubdivisionCodes = subdivisionCodes
             };
         }
 
@@ -473,6 +492,15 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification StJohnsDay(int year)
         {
+            string[] subdivisionCodes = year switch
+            {
+                //BOE-A-2025-21667
+                2026 => ["ES-CT", "ES-GA", "ES-VC"],
+                //BOE-A-2026-21254
+                2027 => ["ES-CT"],
+                _ => ["ES-CT", "ES-VC"]
+            };
+
             return new HolidaySpecification
             {
                 Id = "STJOHNSDAY-01",
@@ -480,7 +508,7 @@ namespace Nager.Date.HolidayProviders
                 EnglishName = "St. John's Day",
                 LocalName = "Sant Joan",
                 HolidayTypes = HolidayTypes.Public,
-                SubdivisionCodes = ["ES-CT", "ES-VC"]
+                SubdivisionCodes = subdivisionCodes
             };
         }
 
@@ -578,6 +606,18 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification DayOfTheBalearicIslands(int year)
         {
+            ObservedRuleSet? observedRuleSet = null;
+
+            //Spain has no general rule for holidays falling on a Sunday, each region decides every year.
+            //2026: 1 March is a Sunday, the Balearic Islands observe it on Monday 2 March (BOE-A-2025-21667)
+            if (year == 2026)
+            {
+                observedRuleSet = new ObservedRuleSet
+                {
+                    Sunday = date => date.AddDays(1)
+                };
+            }
+
             return new HolidaySpecification
             {
                 Id = "DAYOFTHEBALEARICISLANDS-01",
@@ -585,12 +625,152 @@ namespace Nager.Date.HolidayProviders
                 EnglishName = "Day of the Balearic Islands",
                 LocalName = "Dia de les Illes Balears",
                 HolidayTypes = HolidayTypes.Public,
-                SubdivisionCodes = ["ES-IB"]
+                SubdivisionCodes = ["ES-IB"],
+                ObservedRuleSet = observedRuleSet
+            };
+        }
+
+        private HolidaySpecification? AssumptionSubstituteMonday(int year)
+        {
+            //A national holiday falling on a Sunday is not moved automatically,
+            //each autonomous community decides every year whether it observes it on the following Monday.
+            string[] subdivisionCodes;
+
+            switch (year)
+            {
+                case 2027:
+                    //15 August 2027 is a Sunday (BOE-A-2026-21254)
+                    subdivisionCodes = ["ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CL", "ES-MD"];
+                    break;
+                default:
+                    return null;
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "ASSUMPTION-02",
+                Date = new DateTime(year, 8, 16),
+                EnglishName = "Assumption",
+                LocalName = "Lunes siguiente a la Asunción de la Virgen",
+                HolidayTypes = HolidayTypes.Public,
+                SubdivisionCodes = subdivisionCodes
+            };
+        }
+
+        private HolidaySpecification? AssumptionSubstituteOtherDay(int year)
+        {
+            switch (year)
+            {
+                case 2027:
+                    //15 August 2027 is a Sunday, Extremadura replaces it with Monday 11 October (BOE-A-2026-21254)
+                    return new HolidaySpecification
+                    {
+                        Id = "ASSUMPTION-03",
+                        Date = new DateTime(year, 10, 11),
+                        EnglishName = "Assumption",
+                        LocalName = "Sustitución 15 de agosto",
+                        HolidayTypes = HolidayTypes.Public,
+                        SubdivisionCodes = ["ES-EX"]
+                    };
+                default:
+                    return null;
+            }
+        }
+
+        private HolidaySpecification? FirstBasqueGovernmentAnniversary(int year)
+        {
+            //Regional holiday of the Basque Country, listed for 2027 (BOE-A-2026-21254)
+            if (year != 2027)
+            {
+                return null;
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "FIRSTBASQUEGOVERNMENTANNIVERSARY-01",
+                Date = new DateTime(year, 10, 7),
+                EnglishName = "Anniversary of the first Basque Government",
+                LocalName = "Aniversario del primer Gobierno Vasco",
+                HolidayTypes = HolidayTypes.Public,
+                SubdivisionCodes = ["ES-PV"]
+            };
+        }
+
+        private HolidaySpecification AllSaintsDay(int year)
+        {
+            return new HolidaySpecification
+            {
+                Id = "ALLSAINTSDAY-01",
+                Date = new DateTime(year, 11, 1),
+                EnglishName = "All Saints Day",
+                LocalName = "Día de todos los Santos",
+                HolidayTypes = HolidayTypes.Public,
+            };
+        }
+
+        private HolidaySpecification? AllSaintsDaySubstituteMonday(int year)
+        {
+            string[] subdivisionCodes;
+
+            switch (year)
+            {
+                case 2026:
+                    //1 November 2026 is a Sunday (BOE-A-2025-21667)
+                    subdivisionCodes = ["ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CM", "ES-CL", "ES-EX", "ES-MD", "ES-NC"];
+                    break;
+                default:
+                    return null;
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "ALLSAINTSDAY-02",
+                Date = new DateTime(year, 11, 2),
+                EnglishName = "All Saints Day",
+                LocalName = "Día siguiente a Todos los Santos",
+                HolidayTypes = HolidayTypes.Public,
+                SubdivisionCodes = subdivisionCodes
+            };
+        }
+
+        private HolidaySpecification? ConstitutionDaySubstituteMonday(int year)
+        {
+            string[] subdivisionCodes;
+
+            switch (year)
+            {
+                case 2026:
+                    //6 December 2026 is a Sunday (BOE-A-2025-21667), Melilla (ES-ML) is also listed but not modelled
+                    subdivisionCodes = ["ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-RI"];
+                    break;
+                default:
+                    return null;
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "CONSTITUTIONDAY-02",
+                Date = new DateTime(year, 12, 7),
+                EnglishName = "Constitution Day",
+                LocalName = "Lunes siguiente al Día de la Constitución Española",
+                HolidayTypes = HolidayTypes.Public,
+                SubdivisionCodes = subdivisionCodes
             };
         }
 
         private HolidaySpecification DayOfAndalucia(int year)
         {
+            ObservedRuleSet? observedRuleSet = null;
+
+            //2027: 28 February is a Sunday, Andalusia observes it on Monday 1 March (BOE-A-2026-21254)
+            if (year == 2027)
+            {
+                observedRuleSet = new ObservedRuleSet
+                {
+                    Sunday = date => date.AddDays(1)
+                };
+            }
+
             return new HolidaySpecification
             {
                 Id = "DAYOFANDALUCIA-01",
@@ -598,7 +778,8 @@ namespace Nager.Date.HolidayProviders
                 EnglishName = "Day of Andalucía",
                 LocalName = "Día de Andalucía",
                 HolidayTypes = HolidayTypes.Public,
-                SubdivisionCodes = ["ES-AN"]
+                SubdivisionCodes = ["ES-AN"],
+                ObservedRuleSet = observedRuleSet
             };
         }
 
@@ -643,7 +824,9 @@ namespace Nager.Date.HolidayProviders
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Spain",
                 "https://www.boe.es/boe/dias/2020/11/02/pdfs/BOE-A-2020-13343.pdf",
-                "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-17113"
+                "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-17113",
+                "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667", //2026
+                "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254", //2027
             ];
         }
     }
