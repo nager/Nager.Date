@@ -130,841 +130,841 @@ namespace Nager.Date.UnitTest.Countries
         [TestMethod]
         public void TestDayOfAndalucia()
         {
-            const string holidayId = "DAYOFANDALUCIA-01";
+            const string HolidayId = "DAYOFANDALUCIA-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 3, 1);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-AN");
+            this.AssertObservedDate(2010, HolidayId, 2010, 3, 1);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-AN");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 2, 28);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-AN");
+            this.AssertObservedDate(2011, HolidayId, 2011, 2, 28);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-AN");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 2, 28);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-AN");
+            this.AssertObservedDate(2012, HolidayId, 2012, 2, 28);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-AN");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 2, 28);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-AN");
+            this.AssertObservedDate(2013, HolidayId, 2013, 2, 28);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-AN");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 2, 28);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-AN");
+            this.AssertObservedDate(2014, HolidayId, 2014, 2, 28);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-AN");
 
-            this.AssertObservedDate(2016, holidayId, 2016, 2, 29);
-            this.AssertSubdivisionCodes(2016, holidayId, "ES-AN");
+            this.AssertObservedDate(2016, HolidayId, 2016, 2, 29);
+            this.AssertSubdivisionCodes(2016, HolidayId, "ES-AN");
 
-            this.AssertObservedDate(2021, holidayId, 2021, 3, 1);
-            this.AssertSubdivisionCodes(2021, holidayId, "ES-AN");
+            this.AssertObservedDate(2021, HolidayId, 2021, 3, 1);
+            this.AssertSubdivisionCodes(2021, HolidayId, "ES-AN");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 2, 28);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-AN");
+            this.AssertObservedDate(2026, HolidayId, 2026, 2, 28);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-AN");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 3, 1);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-AN");
+            this.AssertObservedDate(2027, HolidayId, 2027, 3, 1);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-AN");
         }
 
         [TestMethod]
         public void TestDayOfTheBalearicIslands()
         {
-            const string holidayId = "DAYOFTHEBALEARICISLANDS-01";
+            const string HolidayId = "DAYOFTHEBALEARICISLANDS-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 3, 1);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-IB");
+            this.AssertObservedDate(2010, HolidayId, 2010, 3, 1);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-IB");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 3, 1);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-IB");
+            this.AssertObservedDate(2011, HolidayId, 2011, 3, 1);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-IB");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 3, 1);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-IB");
+            this.AssertObservedDate(2012, HolidayId, 2012, 3, 1);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-IB");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 3, 1);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-IB");
+            this.AssertObservedDate(2013, HolidayId, 2013, 3, 1);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-IB");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 3, 1);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-IB");
+            this.AssertObservedDate(2014, HolidayId, 2014, 3, 1);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-IB");
 
-            this.AssertObservedDate(2025, holidayId, 2025, 3, 1);
-            this.AssertSubdivisionCodes(2025, holidayId, "ES-IB");
+            this.AssertObservedDate(2025, HolidayId, 2025, 3, 1);
+            this.AssertSubdivisionCodes(2025, HolidayId, "ES-IB");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 3, 2);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-IB");
+            this.AssertObservedDate(2026, HolidayId, 2026, 3, 2);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-IB");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 3, 1);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-IB");
+            this.AssertObservedDate(2027, HolidayId, 2027, 3, 1);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-IB");
 
-            this.AssertObservedDate(2028, holidayId, 2028, 3, 1);
-            this.AssertSubdivisionCodes(2028, holidayId, "ES-IB");
+            this.AssertObservedDate(2028, HolidayId, 2028, 3, 1);
+            this.AssertSubdivisionCodes(2028, HolidayId, "ES-IB");
         }
 
         [TestMethod]
         public void TestSaintJosephsDay()
         {
-            const string holidayId = "SAINTJOSEPHSDAY-01";
+            const string HolidayId = "SAINTJOSEPHSDAY-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 3, 19);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-CM", "ES-CL", "ES-VC", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2010, HolidayId, 2010, 3, 19);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-CM", "ES-CL", "ES-VC", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 3, 19);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CM", "ES-VC", "ES-GA", "ES-MC");
+            this.AssertObservedDate(2011, HolidayId, 2011, 3, 19);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CM", "ES-VC", "ES-GA", "ES-MC");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 3, 19);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-CL", "ES-VC", "ES-MD", "ES-MC", "ES-NC", "ES-RI");
+            this.AssertObservedDate(2012, HolidayId, 2012, 3, 19);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-CL", "ES-VC", "ES-MD", "ES-MC", "ES-NC", "ES-RI");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 3, 19);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-VC", "ES-MC");
+            this.AssertObservedDate(2013, HolidayId, 2013, 3, 19);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-VC", "ES-MC");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 3, 19);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-VC", "ES-MC", "ES-NC");
+            this.AssertObservedDate(2014, HolidayId, 2014, 3, 19);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-VC", "ES-MC", "ES-NC");
 
-            this.AssertObservedDate(2015, holidayId, 2015, 3, 19);
-            this.AssertSubdivisionCodes(2015, holidayId, "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
+            this.AssertObservedDate(2015, HolidayId, 2015, 3, 19);
+            this.AssertSubdivisionCodes(2015, HolidayId, "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
 
-            this.AssertObservedDate(2016, holidayId, 2016, 3, 19);
-            this.AssertSubdivisionCodes(2016, holidayId, "ES-MC", "ES-VC");
+            this.AssertObservedDate(2016, HolidayId, 2016, 3, 19);
+            this.AssertSubdivisionCodes(2016, HolidayId, "ES-MC", "ES-VC");
 
-            this.AssertObservedDate(2017, holidayId, 2017, 3, 20);
-            this.AssertSubdivisionCodes(2017, holidayId, "ES-EX", "ES-MD");
+            this.AssertObservedDate(2017, HolidayId, 2017, 3, 20);
+            this.AssertSubdivisionCodes(2017, HolidayId, "ES-EX", "ES-MD");
 
-            this.AssertObservedDate(2018, holidayId, 2018, 3, 19);
-            this.AssertSubdivisionCodes(2018, holidayId, "ES-MC", "ES-VC");
+            this.AssertObservedDate(2018, HolidayId, 2018, 3, 19);
+            this.AssertSubdivisionCodes(2018, HolidayId, "ES-MC", "ES-VC");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 3, 19);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-GA", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
+            this.AssertObservedDate(2019, HolidayId, 2019, 3, 19);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-GA", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
 
-            this.AssertObservedDate(2020, holidayId, 2020, 3, 19);
-            this.AssertSubdivisionCodes(2020, holidayId, "ES-CM", "ES-GA", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
+            this.AssertObservedDate(2020, HolidayId, 2020, 3, 19);
+            this.AssertSubdivisionCodes(2020, HolidayId, "ES-CM", "ES-GA", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
 
-            this.AssertObservedDate(2021, holidayId, 2021, 3, 19);
-            this.AssertSubdivisionCodes(2021, holidayId, "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
+            this.AssertObservedDate(2021, HolidayId, 2021, 3, 19);
+            this.AssertSubdivisionCodes(2021, HolidayId, "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
 
-            this.AssertObservedDate(2022, holidayId, 2022, 3, 19);
-            this.AssertSubdivisionCodes(2022, holidayId, "ES-VC");
+            this.AssertObservedDate(2022, HolidayId, 2022, 3, 19);
+            this.AssertSubdivisionCodes(2022, HolidayId, "ES-VC");
 
-            this.AssertObservedDate(2023, holidayId, 2023, 3, 20);
-            this.AssertSubdivisionCodes(2023, holidayId, "ES-MD");
+            this.AssertObservedDate(2023, HolidayId, 2023, 3, 20);
+            this.AssertSubdivisionCodes(2023, HolidayId, "ES-MD");
 
-            this.AssertObservedDate(2024, holidayId, 2024, 3, 19);
-            this.AssertSubdivisionCodes(2024, holidayId, "ES-MC", "ES-VC");
+            this.AssertObservedDate(2024, HolidayId, 2024, 3, 19);
+            this.AssertSubdivisionCodes(2024, HolidayId, "ES-MC", "ES-VC");
 
-            this.AssertObservedDate(2025, holidayId, 2025, 3, 19);
-            this.AssertSubdivisionCodes(2025, holidayId, "ES-MC", "ES-VC");
+            this.AssertObservedDate(2025, HolidayId, 2025, 3, 19);
+            this.AssertSubdivisionCodes(2025, HolidayId, "ES-MC", "ES-VC");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 3, 19);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-GA", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
+            this.AssertObservedDate(2026, HolidayId, 2026, 3, 19);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-GA", "ES-MC", "ES-NC", "ES-PV", "ES-VC");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 3, 19);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-VC");
+            this.AssertObservedDate(2027, HolidayId, 2027, 3, 19);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-VC");
         }
 
         [TestMethod]
         public void TestDayAfterSaintJosephsDay()
         {
-            const string holidayId = "SAINTJOSEPHSDAY-02";
+            const string HolidayId = "SAINTJOSEPHSDAY-02";
 
-            this.AssertObservedDate(2015, holidayId, 2015, 3, 20);
-            this.AssertSubdivisionCodes(2015, holidayId, "ES-GA");
+            this.AssertObservedDate(2015, HolidayId, 2015, 3, 20);
+            this.AssertSubdivisionCodes(2015, HolidayId, "ES-GA");
 
-            this.AssertNoHoliday(2014, holidayId);
-            this.AssertNoHoliday(2016, holidayId);
+            this.AssertNoHoliday(2014, HolidayId);
+            this.AssertNoHoliday(2016, HolidayId);
         }
 
         [TestMethod]
         public void TestSaintJosephsDayMovedToMonday()
         {
-            const string holidayId = "SAINTJOSEPHSDAY-03";
+            const string HolidayId = "SAINTJOSEPHSDAY-03";
 
-            this.AssertObservedDate(2013, holidayId, 2013, 3, 18);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-MD");
+            this.AssertObservedDate(2013, HolidayId, 2013, 3, 18);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-MD");
 
-            this.AssertNoHoliday(2012, holidayId);
-            this.AssertNoHoliday(2014, holidayId);
+            this.AssertNoHoliday(2012, HolidayId);
+            this.AssertNoHoliday(2014, HolidayId);
         }
 
         [TestMethod]
         public void TestFallasMonday()
         {
-            const string holidayId = "FALLASMONDAY-01";
+            const string HolidayId = "FALLASMONDAY-01";
 
-            this.AssertObservedDate(2013, holidayId, 2013, 3, 18);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-VC");
+            this.AssertObservedDate(2013, HolidayId, 2013, 3, 18);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-VC");
 
-            this.AssertNoHoliday(2012, holidayId);
-            this.AssertNoHoliday(2014, holidayId);
+            this.AssertNoHoliday(2012, HolidayId);
+            this.AssertNoHoliday(2014, HolidayId);
         }
 
         [TestMethod]
         public void TestCarnivalTuesday()
         {
-            const string holidayId = "CARNIVALTUESDAY-01";
+            const string HolidayId = "CARNIVALTUESDAY-01";
 
-            this.AssertObservedDate(2023, holidayId, 2023, 2, 21);
-            this.AssertSubdivisionCodes(2023, holidayId, "ES-EX");
+            this.AssertObservedDate(2023, HolidayId, 2023, 2, 21);
+            this.AssertSubdivisionCodes(2023, HolidayId, "ES-EX");
 
-            this.AssertObservedDate(2024, holidayId, 2024, 2, 13);
-            this.AssertSubdivisionCodes(2024, holidayId, "ES-EX");
+            this.AssertObservedDate(2024, HolidayId, 2024, 2, 13);
+            this.AssertSubdivisionCodes(2024, HolidayId, "ES-EX");
 
-            this.AssertNoHoliday(2022, holidayId);
-            this.AssertNoHoliday(2025, holidayId);
+            this.AssertNoHoliday(2022, HolidayId);
+            this.AssertNoHoliday(2025, HolidayId);
         }
 
         [TestMethod]
         public void TestMaundyThursday()
         {
-            const string holidayId = "CMAUNDYTHURSDAY-01";
+            const string HolidayId = "CMAUNDYTHURSDAY-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 4, 1);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2010, HolidayId, 2010, 4, 1);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 4, 21);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-VC", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2011, HolidayId, 2011, 4, 21);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-VC", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 4, 5);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2012, HolidayId, 2012, 4, 5);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 3, 28);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2013, HolidayId, 2013, 3, 28);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 4, 17);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2014, HolidayId, 2014, 4, 17);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2016, holidayId, 2016, 3, 24);
-            this.AssertSubdivisionCodes(2016, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2016, HolidayId, 2016, 3, 24);
+            this.AssertSubdivisionCodes(2016, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2017, holidayId, 2017, 4, 13);
-            this.AssertSubdivisionCodes(2017, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2017, HolidayId, 2017, 4, 13);
+            this.AssertSubdivisionCodes(2017, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2018, holidayId, 2018, 3, 29);
-            this.AssertSubdivisionCodes(2018, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2018, HolidayId, 2018, 3, 29);
+            this.AssertSubdivisionCodes(2018, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2022, holidayId, 2022, 4, 14);
-            this.AssertSubdivisionCodes(2022, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2022, HolidayId, 2022, 4, 14);
+            this.AssertSubdivisionCodes(2022, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 4, 2);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2026, HolidayId, 2026, 4, 2);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 3, 25);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2027, HolidayId, 2027, 3, 25);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-GA", "ES-MD", "ES-MC", "ES-NC", "ES-PV", "ES-RI");
         }
 
         [TestMethod]
         public void TestEasterMonday()
         {
-            const string holidayId = "CEASTERMONDAY-01";
+            const string HolidayId = "CEASTERMONDAY-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 4, 5);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-IB", "ES-CT", "ES-VC", "ES-NC", "ES-PV");
+            this.AssertObservedDate(2010, HolidayId, 2010, 4, 5);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-IB", "ES-CT", "ES-VC", "ES-NC", "ES-PV");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 4, 25);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-IB", "ES-CT", "ES-VC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2011, HolidayId, 2011, 4, 25);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-IB", "ES-CT", "ES-VC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 4, 9);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-IB", "ES-CT", "ES-VC", "ES-NC", "ES-PV");
+            this.AssertObservedDate(2012, HolidayId, 2012, 4, 9);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-IB", "ES-CT", "ES-VC", "ES-NC", "ES-PV");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 4, 1);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-IB", "ES-CB", "ES-CT", "ES-VC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2013, HolidayId, 2013, 4, 1);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-IB", "ES-CB", "ES-CT", "ES-VC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 4, 21);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-CM", "ES-CT", "ES-VC", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2014, HolidayId, 2014, 4, 21);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-CM", "ES-CT", "ES-VC", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2015, holidayId, 2015, 4, 6);
-            this.AssertSubdivisionCodes(2015, holidayId, "ES-IB", "ES-CB", "ES-CM", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2015, HolidayId, 2015, 4, 6);
+            this.AssertSubdivisionCodes(2015, HolidayId, "ES-IB", "ES-CB", "ES-CM", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2018, holidayId, 2018, 4, 2);
-            this.AssertSubdivisionCodes(2018, holidayId, "ES-IB", "ES-CT", "ES-NC", "ES-PV", "ES-VC");
+            this.AssertObservedDate(2018, HolidayId, 2018, 4, 2);
+            this.AssertSubdivisionCodes(2018, HolidayId, "ES-IB", "ES-CT", "ES-NC", "ES-PV", "ES-VC");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 4, 22);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-IB", "ES-CB", "ES-CM", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2019, HolidayId, 2019, 4, 22);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-IB", "ES-CB", "ES-CM", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2020, holidayId, 2020, 4, 13);
-            this.AssertSubdivisionCodes(2020, holidayId, "ES-IB", "ES-CB", "ES-CM", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2020, HolidayId, 2020, 4, 13);
+            this.AssertSubdivisionCodes(2020, HolidayId, "ES-IB", "ES-CB", "ES-CM", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2024, holidayId, 2024, 4, 1);
-            this.AssertSubdivisionCodes(2024, holidayId, "ES-IB", "ES-CB", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2024, HolidayId, 2024, 4, 1);
+            this.AssertSubdivisionCodes(2024, HolidayId, "ES-IB", "ES-CB", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2025, holidayId, 2025, 4, 21);
-            this.AssertSubdivisionCodes(2025, holidayId, "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2025, HolidayId, 2025, 4, 21);
+            this.AssertSubdivisionCodes(2025, HolidayId, "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 4, 6);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-IB", "ES-CM", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2026, HolidayId, 2026, 4, 6);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-IB", "ES-CM", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 3, 29);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-IB", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2027, HolidayId, 2027, 3, 29);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-IB", "ES-CT", "ES-NC", "ES-PV", "ES-RI", "ES-VC");
         }
 
         [TestMethod]
         public void TestDayOfAragon()
         {
-            const string holidayId = "DAYOFARAGON-01";
+            const string HolidayId = "DAYOFARAGON-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 4, 23);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-AR");
+            this.AssertObservedDate(2010, HolidayId, 2010, 4, 23);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-AR");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 4, 23);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-AR");
+            this.AssertObservedDate(2011, HolidayId, 2011, 4, 23);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-AR");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 4, 23);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-AR");
+            this.AssertObservedDate(2012, HolidayId, 2012, 4, 23);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-AR");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 4, 23);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-AR");
+            this.AssertObservedDate(2013, HolidayId, 2013, 4, 23);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-AR");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 4, 23);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-AR");
+            this.AssertObservedDate(2014, HolidayId, 2014, 4, 23);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-AR");
 
-            this.AssertObservedDate(2017, holidayId, 2017, 4, 24);
-            this.AssertSubdivisionCodes(2017, holidayId, "ES-AR");
+            this.AssertObservedDate(2017, HolidayId, 2017, 4, 24);
+            this.AssertSubdivisionCodes(2017, HolidayId, "ES-AR");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 4, 23);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-AR");
+            this.AssertObservedDate(2026, HolidayId, 2026, 4, 23);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-AR");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 4, 23);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-AR");
+            this.AssertObservedDate(2027, HolidayId, 2027, 4, 23);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-AR");
         }
 
         [TestMethod]
         public void TestCastileAndLeonDay()
         {
-            const string holidayId = "CASTILEANDLEONDAY-01";
+            const string HolidayId = "CASTILEANDLEONDAY-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 4, 23);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-CL");
+            this.AssertObservedDate(2010, HolidayId, 2010, 4, 23);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-CL");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 4, 23);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CL");
+            this.AssertObservedDate(2011, HolidayId, 2011, 4, 23);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CL");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 4, 23);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-CL");
+            this.AssertObservedDate(2012, HolidayId, 2012, 4, 23);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-CL");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 4, 23);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-CL");
+            this.AssertObservedDate(2013, HolidayId, 2013, 4, 23);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-CL");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 4, 23);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-CL");
+            this.AssertObservedDate(2014, HolidayId, 2014, 4, 23);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-CL");
 
-            this.AssertObservedDate(2017, holidayId, 2017, 4, 24);
-            this.AssertSubdivisionCodes(2017, holidayId, "ES-CL");
+            this.AssertObservedDate(2017, HolidayId, 2017, 4, 24);
+            this.AssertSubdivisionCodes(2017, HolidayId, "ES-CL");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 4, 23);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-CL");
+            this.AssertObservedDate(2026, HolidayId, 2026, 4, 23);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-CL");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 4, 23);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-CL");
+            this.AssertObservedDate(2027, HolidayId, 2027, 4, 23);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-CL");
         }
 
         [TestMethod]
         public void TestDayOfMadrid()
         {
-            const string holidayId = "DAYOFMADRID-01";
+            const string HolidayId = "DAYOFMADRID-01";
 
-            this.AssertObservedDate(2011, holidayId, 2011, 5, 2);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-MD");
+            this.AssertObservedDate(2011, HolidayId, 2011, 5, 2);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-MD");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 5, 2);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-MD");
+            this.AssertObservedDate(2012, HolidayId, 2012, 5, 2);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-MD");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 5, 2);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-MD");
+            this.AssertObservedDate(2013, HolidayId, 2013, 5, 2);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-MD");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 5, 2);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-MD");
+            this.AssertObservedDate(2014, HolidayId, 2014, 5, 2);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-MD");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 5, 2);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-MD");
+            this.AssertObservedDate(2026, HolidayId, 2026, 5, 2);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-MD");
         }
 
         [TestMethod]
         public void TestWhitMonday()
         {
-            const string holidayId = "CWHITMONDAY-01";
+            const string HolidayId = "CWHITMONDAY-01";
 
-            this.AssertObservedDate(2011, holidayId, 2011, 6, 13);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CT");
+            this.AssertObservedDate(2011, HolidayId, 2011, 6, 13);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2016, holidayId, 2016, 5, 16);
-            this.AssertSubdivisionCodes(2016, holidayId, "ES-CT");
+            this.AssertObservedDate(2016, HolidayId, 2016, 5, 16);
+            this.AssertSubdivisionCodes(2016, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2022, holidayId, 2022, 6, 6);
-            this.AssertSubdivisionCodes(2022, holidayId, "ES-CT");
+            this.AssertObservedDate(2022, HolidayId, 2022, 6, 6);
+            this.AssertSubdivisionCodes(2022, HolidayId, "ES-CT");
 
-            this.AssertNoHoliday(2010, holidayId);
-            this.AssertNoHoliday(2012, holidayId);
-            this.AssertNoHoliday(2015, holidayId);
-            this.AssertNoHoliday(2017, holidayId);
-            this.AssertNoHoliday(2021, holidayId);
-            this.AssertNoHoliday(2023, holidayId);
+            this.AssertNoHoliday(2010, HolidayId);
+            this.AssertNoHoliday(2012, HolidayId);
+            this.AssertNoHoliday(2015, HolidayId);
+            this.AssertNoHoliday(2017, HolidayId);
+            this.AssertNoHoliday(2021, HolidayId);
+            this.AssertNoHoliday(2023, HolidayId);
         }
 
         [TestMethod]
         public void TestGalicianLiteratureDay()
         {
-            const string holidayId = "GALICIANLITERATUREDAY-01";
+            const string HolidayId = "GALICIANLITERATUREDAY-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 5, 17);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-GA");
+            this.AssertObservedDate(2010, HolidayId, 2010, 5, 17);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-GA");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 5, 17);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-GA");
+            this.AssertObservedDate(2011, HolidayId, 2011, 5, 17);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-GA");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 5, 17);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-GA");
+            this.AssertObservedDate(2012, HolidayId, 2012, 5, 17);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-GA");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 5, 17);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-GA");
+            this.AssertObservedDate(2013, HolidayId, 2013, 5, 17);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-GA");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 5, 17);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-GA");
+            this.AssertObservedDate(2014, HolidayId, 2014, 5, 17);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-GA");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 5, 17);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-GA");
+            this.AssertObservedDate(2027, HolidayId, 2027, 5, 17);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-GA");
         }
 
         [TestMethod]
         public void TestDayOfTheCanaryIslands()
         {
-            const string holidayId = "DAYOFTHECANARYISLANDS-01";
+            const string HolidayId = "DAYOFTHECANARYISLANDS-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 5, 31);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-CN");
+            this.AssertObservedDate(2010, HolidayId, 2010, 5, 31);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-CN");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 5, 30);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CN");
+            this.AssertObservedDate(2011, HolidayId, 2011, 5, 30);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CN");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 5, 30);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-CN");
+            this.AssertObservedDate(2012, HolidayId, 2012, 5, 30);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-CN");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 5, 30);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-CN");
+            this.AssertObservedDate(2013, HolidayId, 2013, 5, 30);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-CN");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 5, 30);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-CN");
+            this.AssertObservedDate(2014, HolidayId, 2014, 5, 30);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-CN");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 5, 30);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-CN");
+            this.AssertObservedDate(2026, HolidayId, 2026, 5, 30);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-CN");
         }
 
         [TestMethod]
         public void TestDayOfCastillaLaMancha()
         {
-            const string holidayId = "DAYOFCASTILLALAMANCHA-01";
+            const string HolidayId = "DAYOFCASTILLALAMANCHA-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 5, 31);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-CM");
+            this.AssertObservedDate(2010, HolidayId, 2010, 5, 31);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-CM");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 5, 31);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CM");
+            this.AssertObservedDate(2011, HolidayId, 2011, 5, 31);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CM");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 5, 31);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-CM");
+            this.AssertObservedDate(2012, HolidayId, 2012, 5, 31);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-CM");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 5, 31);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-CM");
+            this.AssertObservedDate(2013, HolidayId, 2013, 5, 31);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-CM");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 5, 31);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-CM");
+            this.AssertObservedDate(2027, HolidayId, 2027, 5, 31);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-CM");
 
-            this.AssertNoHoliday(2014, holidayId);
+            this.AssertNoHoliday(2014, HolidayId);
         }
 
         [TestMethod]
         public void TestCorpusChristi()
         {
-            const string holidayId = "CCORPUSCHRISTI-01";
+            const string HolidayId = "CCORPUSCHRISTI-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 6, 3);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-MD");
+            this.AssertObservedDate(2010, HolidayId, 2010, 6, 3);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-MD");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 6, 23);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CM", "ES-MD");
+            this.AssertObservedDate(2011, HolidayId, 2011, 6, 23);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CM", "ES-MD");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 6, 7);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-CM");
+            this.AssertObservedDate(2012, HolidayId, 2012, 6, 7);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-CM");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 5, 30);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-CM");
+            this.AssertObservedDate(2013, HolidayId, 2013, 5, 30);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-CM");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 6, 19);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-CM", "ES-MD");
+            this.AssertObservedDate(2014, HolidayId, 2014, 6, 19);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-CM", "ES-MD");
 
-            this.AssertObservedDate(2015, holidayId, 2015, 6, 4);
-            this.AssertSubdivisionCodes(2015, holidayId, "ES-CM", "ES-MD");
+            this.AssertObservedDate(2015, HolidayId, 2015, 6, 4);
+            this.AssertSubdivisionCodes(2015, HolidayId, "ES-CM", "ES-MD");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 6, 4);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-CM");
+            this.AssertObservedDate(2026, HolidayId, 2026, 6, 4);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-CM");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 5, 27);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-CM");
+            this.AssertObservedDate(2027, HolidayId, 2027, 5, 27);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-CM");
         }
 
         [TestMethod]
         public void TestDayOfMurcia()
         {
-            const string holidayId = "DAYOFMURCIA-01";
+            const string HolidayId = "DAYOFMURCIA-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 6, 9);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-MC");
+            this.AssertObservedDate(2010, HolidayId, 2010, 6, 9);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-MC");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 6, 9);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-MC");
+            this.AssertObservedDate(2011, HolidayId, 2011, 6, 9);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-MC");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 6, 9);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-MC");
+            this.AssertObservedDate(2012, HolidayId, 2012, 6, 9);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-MC");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 6, 9);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-MC");
+            this.AssertObservedDate(2014, HolidayId, 2014, 6, 9);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-MC");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 6, 10);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-MC");
+            this.AssertObservedDate(2019, HolidayId, 2019, 6, 10);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-MC");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 6, 9);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-MC");
+            this.AssertObservedDate(2026, HolidayId, 2026, 6, 9);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-MC");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 6, 9);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-MC");
+            this.AssertObservedDate(2027, HolidayId, 2027, 6, 9);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-MC");
         }
 
         [TestMethod]
         public void TestDayOfLaRioja()
         {
-            const string holidayId = "DAYOFLARIOJA-01";
+            const string HolidayId = "DAYOFLARIOJA-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 6, 9);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-RI");
+            this.AssertObservedDate(2010, HolidayId, 2010, 6, 9);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-RI");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 6, 9);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-RI");
+            this.AssertObservedDate(2011, HolidayId, 2011, 6, 9);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-RI");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 6, 9);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-RI");
+            this.AssertObservedDate(2012, HolidayId, 2012, 6, 9);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-RI");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 6, 10);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-RI");
+            this.AssertObservedDate(2013, HolidayId, 2013, 6, 10);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-RI");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 6, 9);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-RI");
+            this.AssertObservedDate(2014, HolidayId, 2014, 6, 9);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-RI");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 6, 10);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-RI");
+            this.AssertObservedDate(2019, HolidayId, 2019, 6, 10);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-RI");
 
-            this.AssertObservedDate(2024, holidayId, 2024, 6, 10);
-            this.AssertSubdivisionCodes(2024, holidayId, "ES-RI");
+            this.AssertObservedDate(2024, HolidayId, 2024, 6, 10);
+            this.AssertSubdivisionCodes(2024, HolidayId, "ES-RI");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 6, 9);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-RI");
+            this.AssertObservedDate(2026, HolidayId, 2026, 6, 9);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-RI");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 6, 9);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-RI");
+            this.AssertObservedDate(2027, HolidayId, 2027, 6, 9);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-RI");
         }
 
         [TestMethod]
         public void TestStJohnsDay()
         {
-            const string holidayId = "STJOHNSDAY-01";
+            const string HolidayId = "STJOHNSDAY-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 6, 24);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-CT");
+            this.AssertObservedDate(2010, HolidayId, 2010, 6, 24);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 6, 24);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CT");
+            this.AssertObservedDate(2011, HolidayId, 2011, 6, 24);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 6, 24);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-CT", "ES-GA");
+            this.AssertObservedDate(2013, HolidayId, 2013, 6, 24);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-CT", "ES-GA");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 6, 24);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-CT");
+            this.AssertObservedDate(2014, HolidayId, 2014, 6, 24);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2015, holidayId, 2015, 6, 24);
-            this.AssertSubdivisionCodes(2015, holidayId, "ES-CT");
+            this.AssertObservedDate(2015, HolidayId, 2015, 6, 24);
+            this.AssertSubdivisionCodes(2015, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2016, holidayId, 2016, 6, 24);
-            this.AssertSubdivisionCodes(2016, holidayId, "ES-CT", "ES-GA");
+            this.AssertObservedDate(2016, HolidayId, 2016, 6, 24);
+            this.AssertSubdivisionCodes(2016, HolidayId, "ES-CT", "ES-GA");
 
-            this.AssertObservedDate(2017, holidayId, 2017, 6, 24);
-            this.AssertSubdivisionCodes(2017, holidayId, "ES-CT");
+            this.AssertObservedDate(2017, HolidayId, 2017, 6, 24);
+            this.AssertSubdivisionCodes(2017, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2020, holidayId, 2020, 6, 24);
-            this.AssertSubdivisionCodes(2020, holidayId, "ES-CT", "ES-GA", "ES-VC");
+            this.AssertObservedDate(2020, HolidayId, 2020, 6, 24);
+            this.AssertSubdivisionCodes(2020, HolidayId, "ES-CT", "ES-GA", "ES-VC");
 
-            this.AssertObservedDate(2022, holidayId, 2022, 6, 24);
-            this.AssertSubdivisionCodes(2022, holidayId, "ES-CT", "ES-GA", "ES-VC");
+            this.AssertObservedDate(2022, HolidayId, 2022, 6, 24);
+            this.AssertSubdivisionCodes(2022, HolidayId, "ES-CT", "ES-GA", "ES-VC");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 6, 24);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-CT", "ES-GA", "ES-VC");
+            this.AssertObservedDate(2026, HolidayId, 2026, 6, 24);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-CT", "ES-GA", "ES-VC");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 6, 24);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-CT");
+            this.AssertObservedDate(2027, HolidayId, 2027, 6, 24);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-CT");
         }
 
         [TestMethod]
         public void TestSantiagoApostol()
         {
-            const string holidayId = "SANTIAGOAPOSTOL-01";
+            const string HolidayId = "SANTIAGOAPOSTOL-01";
 
-            this.AssertObservedDate(2011, holidayId, 2011, 7, 25);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CL", "ES-GA", "ES-MD", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2011, HolidayId, 2011, 7, 25);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CL", "ES-GA", "ES-MD", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 7, 25);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-CB", "ES-GA");
+            this.AssertObservedDate(2012, HolidayId, 2012, 7, 25);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-CB", "ES-GA");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 7, 25);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-CB", "ES-GA", "ES-NC", "ES-PV");
+            this.AssertObservedDate(2013, HolidayId, 2013, 7, 25);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-CB", "ES-GA", "ES-NC", "ES-PV");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 7, 25);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-CB", "ES-GA");
+            this.AssertObservedDate(2014, HolidayId, 2014, 7, 25);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-CB", "ES-GA");
 
-            this.AssertObservedDate(2015, holidayId, 2015, 7, 25);
-            this.AssertSubdivisionCodes(2015, holidayId, "ES-GA", "ES-NC", "ES-PV");
+            this.AssertObservedDate(2015, HolidayId, 2015, 7, 25);
+            this.AssertSubdivisionCodes(2015, HolidayId, "ES-GA", "ES-NC", "ES-PV");
 
-            this.AssertObservedDate(2016, holidayId, 2016, 7, 25);
-            this.AssertSubdivisionCodes(2016, holidayId, "ES-GA", "ES-MD", "ES-NC", "ES-PV", "ES-RI");
+            this.AssertObservedDate(2016, HolidayId, 2016, 7, 25);
+            this.AssertSubdivisionCodes(2016, HolidayId, "ES-GA", "ES-MD", "ES-NC", "ES-PV", "ES-RI");
 
-            this.AssertObservedDate(2017, holidayId, 2017, 7, 25);
-            this.AssertSubdivisionCodes(2017, holidayId, "ES-GA", "ES-NC", "ES-PV");
+            this.AssertObservedDate(2017, HolidayId, 2017, 7, 25);
+            this.AssertSubdivisionCodes(2017, HolidayId, "ES-GA", "ES-NC", "ES-PV");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 7, 25);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-CB", "ES-GA", "ES-PV");
+            this.AssertObservedDate(2019, HolidayId, 2019, 7, 25);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-CB", "ES-GA", "ES-PV");
 
-            this.AssertObservedDate(2022, holidayId, 2022, 7, 25);
-            this.AssertSubdivisionCodes(2022, holidayId, "ES-GA", "ES-MD", "ES-NC", "ES-PV");
+            this.AssertObservedDate(2022, HolidayId, 2022, 7, 25);
+            this.AssertSubdivisionCodes(2022, HolidayId, "ES-GA", "ES-MD", "ES-NC", "ES-PV");
 
-            this.AssertObservedDate(2024, holidayId, 2024, 7, 25);
-            this.AssertSubdivisionCodes(2024, holidayId, "ES-CB", "ES-GA", "ES-MD", "ES-NC", "ES-PV");
+            this.AssertObservedDate(2024, HolidayId, 2024, 7, 25);
+            this.AssertSubdivisionCodes(2024, HolidayId, "ES-CB", "ES-GA", "ES-MD", "ES-NC", "ES-PV");
 
-            this.AssertObservedDate(2025, holidayId, 2025, 7, 25);
-            this.AssertSubdivisionCodes(2025, holidayId, "ES-GA", "ES-MD", "ES-NC", "ES-PV");
+            this.AssertObservedDate(2025, HolidayId, 2025, 7, 25);
+            this.AssertSubdivisionCodes(2025, HolidayId, "ES-GA", "ES-MD", "ES-NC", "ES-PV");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 7, 25);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-GA", "ES-PV");
+            this.AssertObservedDate(2026, HolidayId, 2026, 7, 25);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-GA", "ES-PV");
         }
 
         [TestMethod]
         public void TestDayOfTheCantabrianInstitutions()
         {
-            const string holidayId = "DAYCANTABRIANINSTITUTIONS-01";
+            const string HolidayId = "DAYCANTABRIANINSTITUTIONS-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 7, 28);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-CB");
+            this.AssertObservedDate(2010, HolidayId, 2010, 7, 28);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-CB");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 7, 28);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CB");
+            this.AssertObservedDate(2011, HolidayId, 2011, 7, 28);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CB");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 7, 28);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-CB");
+            this.AssertObservedDate(2026, HolidayId, 2026, 7, 28);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-CB");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 7, 28);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-CB");
+            this.AssertObservedDate(2027, HolidayId, 2027, 7, 28);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-CB");
 
-            this.AssertNoHoliday(2012, holidayId);
-            this.AssertNoHoliday(2014, holidayId);
-            this.AssertNoHoliday(2015, holidayId);
+            this.AssertNoHoliday(2012, HolidayId);
+            this.AssertNoHoliday(2014, HolidayId);
+            this.AssertNoHoliday(2015, HolidayId);
         }
 
         [TestMethod]
         public void TestDayOfAsturias()
         {
-            const string holidayId = "DAYOFASTURIAS-01";
+            const string HolidayId = "DAYOFASTURIAS-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 9, 8);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-AS");
+            this.AssertObservedDate(2010, HolidayId, 2010, 9, 8);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-AS");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 9, 8);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-AS");
+            this.AssertObservedDate(2011, HolidayId, 2011, 9, 8);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-AS");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 9, 8);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-AS");
+            this.AssertObservedDate(2012, HolidayId, 2012, 9, 8);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-AS");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 9, 9);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-AS");
+            this.AssertObservedDate(2013, HolidayId, 2013, 9, 9);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-AS");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 9, 8);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-AS");
+            this.AssertObservedDate(2014, HolidayId, 2014, 9, 8);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-AS");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 9, 9);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-AS");
+            this.AssertObservedDate(2019, HolidayId, 2019, 9, 9);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-AS");
 
-            this.AssertObservedDate(2024, holidayId, 2024, 9, 9);
-            this.AssertSubdivisionCodes(2024, holidayId, "ES-AS");
+            this.AssertObservedDate(2024, HolidayId, 2024, 9, 9);
+            this.AssertSubdivisionCodes(2024, HolidayId, "ES-AS");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 9, 8);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-AS");
+            this.AssertObservedDate(2026, HolidayId, 2026, 9, 8);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-AS");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 9, 8);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-AS");
+            this.AssertObservedDate(2027, HolidayId, 2027, 9, 8);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-AS");
         }
 
         [TestMethod]
         public void TestDayOfExtremadura()
         {
-            const string holidayId = "DAYOFEXTREMADURA-01";
+            const string HolidayId = "DAYOFEXTREMADURA-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 9, 8);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-EX");
+            this.AssertObservedDate(2010, HolidayId, 2010, 9, 8);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-EX");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 9, 8);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-EX");
+            this.AssertObservedDate(2011, HolidayId, 2011, 9, 8);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-EX");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 9, 8);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-EX");
+            this.AssertObservedDate(2012, HolidayId, 2012, 9, 8);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-EX");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 9, 9);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-EX");
+            this.AssertObservedDate(2013, HolidayId, 2013, 9, 9);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-EX");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 9, 8);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-EX");
+            this.AssertObservedDate(2014, HolidayId, 2014, 9, 8);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-EX");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 9, 9);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-EX");
+            this.AssertObservedDate(2019, HolidayId, 2019, 9, 9);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-EX");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 9, 8);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-EX");
+            this.AssertObservedDate(2026, HolidayId, 2026, 9, 8);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-EX");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 9, 8);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-EX");
+            this.AssertObservedDate(2027, HolidayId, 2027, 9, 8);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-EX");
         }
 
         [TestMethod]
         public void TestFirstCircumnavigationAnniversary()
         {
-            const string holidayId = "FIRSTCIRCUMNAVIGATIONANNIVERSARY-01";
+            const string HolidayId = "FIRSTCIRCUMNAVIGATIONANNIVERSARY-01";
 
-            this.AssertObservedDate(2022, holidayId, 2022, 9, 6);
-            this.AssertSubdivisionCodes(2022, holidayId, "ES-PV");
+            this.AssertObservedDate(2022, HolidayId, 2022, 9, 6);
+            this.AssertSubdivisionCodes(2022, HolidayId, "ES-PV");
 
-            this.AssertNoHoliday(2021, holidayId);
-            this.AssertNoHoliday(2023, holidayId);
+            this.AssertNoHoliday(2021, HolidayId);
+            this.AssertNoHoliday(2023, HolidayId);
         }
 
         [TestMethod]
         public void TestNationalDayOfCatalonia()
         {
-            const string holidayId = "NATIONALDAYOFCATALONIA-01";
+            const string HolidayId = "NATIONALDAYOFCATALONIA-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 9, 11);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-CT");
+            this.AssertObservedDate(2010, HolidayId, 2010, 9, 11);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 9, 11);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-CT");
+            this.AssertObservedDate(2012, HolidayId, 2012, 9, 11);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 9, 11);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-CT");
+            this.AssertObservedDate(2013, HolidayId, 2013, 9, 11);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 9, 11);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-CT");
+            this.AssertObservedDate(2014, HolidayId, 2014, 9, 11);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 9, 11);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-CT");
+            this.AssertObservedDate(2026, HolidayId, 2026, 9, 11);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 9, 11);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-CT");
+            this.AssertObservedDate(2027, HolidayId, 2027, 9, 11);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-CT");
         }
 
         [TestMethod]
         public void TestLaBienAparecida()
         {
-            const string holidayId = "FEASTLADYBIENAPARECIDA-01";
+            const string HolidayId = "FEASTLADYBIENAPARECIDA-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 9, 15);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-CB");
+            this.AssertObservedDate(2010, HolidayId, 2010, 9, 15);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-CB");
 
-            this.AssertObservedDate(2011, holidayId, 2011, 9, 15);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-CB");
+            this.AssertObservedDate(2011, HolidayId, 2011, 9, 15);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-CB");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 9, 15);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-CB");
+            this.AssertObservedDate(2012, HolidayId, 2012, 9, 15);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-CB");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 9, 15);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-CB");
+            this.AssertObservedDate(2014, HolidayId, 2014, 9, 15);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-CB");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 9, 15);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-CB");
+            this.AssertObservedDate(2026, HolidayId, 2026, 9, 15);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-CB");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 9, 15);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-CB");
+            this.AssertObservedDate(2027, HolidayId, 2027, 9, 15);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-CB");
         }
 
         [TestMethod]
         public void TestFirstBasqueGovernmentAnniversary()
         {
-            const string holidayId = "FIRSTBASQUEGOVERNMENTANNIVERSARY-01";
+            const string HolidayId = "FIRSTBASQUEGOVERNMENTANNIVERSARY-01";
 
-            this.AssertObservedDate(2016, holidayId, 2016, 10, 7);
-            this.AssertSubdivisionCodes(2016, holidayId, "ES-PV");
+            this.AssertObservedDate(2016, HolidayId, 2016, 10, 7);
+            this.AssertSubdivisionCodes(2016, HolidayId, "ES-PV");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 10, 7);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-PV");
+            this.AssertObservedDate(2027, HolidayId, 2027, 10, 7);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-PV");
 
-            this.AssertNoHoliday(2015, holidayId);
-            this.AssertNoHoliday(2017, holidayId);
-            this.AssertNoHoliday(2026, holidayId);
-            this.AssertNoHoliday(2028, holidayId);
+            this.AssertNoHoliday(2015, HolidayId);
+            this.AssertNoHoliday(2017, HolidayId);
+            this.AssertNoHoliday(2026, HolidayId);
+            this.AssertNoHoliday(2028, HolidayId);
         }
 
         [TestMethod]
         public void TestBasqueCountryDay()
         {
-            const string holidayId = "BASQUECOUNTRYDAY-01";
+            const string HolidayId = "BASQUECOUNTRYDAY-01";
 
-            this.AssertObservedDate(2011, holidayId, 2011, 10, 25);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-PV");
+            this.AssertObservedDate(2011, HolidayId, 2011, 10, 25);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-PV");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 10, 25);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-PV");
+            this.AssertObservedDate(2012, HolidayId, 2012, 10, 25);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-PV");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 10, 25);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-PV");
+            this.AssertObservedDate(2013, HolidayId, 2013, 10, 25);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-PV");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 10, 25);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-PV");
+            this.AssertObservedDate(2014, HolidayId, 2014, 10, 25);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-PV");
 
-            this.AssertNoHoliday(2010, holidayId);
-            this.AssertNoHoliday(2015, holidayId);
+            this.AssertNoHoliday(2010, HolidayId);
+            this.AssertNoHoliday(2015, HolidayId);
         }
 
         [TestMethod]
         public void TestDayOfTheValencianCommunity()
         {
-            const string holidayId = "DAYOFTHEVALENCIANCOMMUNITY-01";
+            const string HolidayId = "DAYOFTHEVALENCIANCOMMUNITY-01";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 10, 9);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-VC");
+            this.AssertObservedDate(2010, HolidayId, 2010, 10, 9);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-VC");
 
-            this.AssertObservedDate(2012, holidayId, 2012, 10, 9);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-VC");
+            this.AssertObservedDate(2012, HolidayId, 2012, 10, 9);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-VC");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 10, 9);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-VC");
+            this.AssertObservedDate(2013, HolidayId, 2013, 10, 9);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-VC");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 10, 9);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-VC");
+            this.AssertObservedDate(2014, HolidayId, 2014, 10, 9);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-VC");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 10, 9);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-VC");
+            this.AssertObservedDate(2026, HolidayId, 2026, 10, 9);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-VC");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 10, 9);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-VC");
+            this.AssertObservedDate(2027, HolidayId, 2027, 10, 9);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-VC");
         }
 
         [TestMethod]
         public void TestStStephensDay()
         {
-            const string holidayId = "STSTEPHENSDAY-01";
+            const string HolidayId = "STSTEPHENSDAY-01";
 
-            this.AssertObservedDate(2012, holidayId, 2012, 12, 26);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-CT");
+            this.AssertObservedDate(2012, HolidayId, 2012, 12, 26);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-CT");
 
-            this.AssertObservedDate(2013, holidayId, 2013, 12, 26);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-IB", "ES-CT");
+            this.AssertObservedDate(2013, HolidayId, 2013, 12, 26);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-IB", "ES-CT");
 
-            this.AssertObservedDate(2014, holidayId, 2014, 12, 26);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-IB", "ES-CT");
+            this.AssertObservedDate(2014, HolidayId, 2014, 12, 26);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-IB", "ES-CT");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 12, 26);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-IB", "ES-CT");
+            this.AssertObservedDate(2019, HolidayId, 2019, 12, 26);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-IB", "ES-CT");
 
-            this.AssertObservedDate(2020, holidayId, 2020, 12, 26);
-            this.AssertSubdivisionCodes(2020, holidayId, "ES-IB", "ES-CT");
+            this.AssertObservedDate(2020, HolidayId, 2020, 12, 26);
+            this.AssertSubdivisionCodes(2020, HolidayId, "ES-IB", "ES-CT");
 
-            this.AssertObservedDate(2025, holidayId, 2025, 12, 26);
-            this.AssertSubdivisionCodes(2025, holidayId, "ES-IB", "ES-CT");
+            this.AssertObservedDate(2025, HolidayId, 2025, 12, 26);
+            this.AssertSubdivisionCodes(2025, HolidayId, "ES-IB", "ES-CT");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 12, 26);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-IB", "ES-CT");
+            this.AssertObservedDate(2026, HolidayId, 2026, 12, 26);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-IB", "ES-CT");
         }
 
         #endregion
@@ -974,198 +974,198 @@ namespace Nager.Date.UnitTest.Countries
         [TestMethod]
         public void TestNewYearsDaySubstituteMonday()
         {
-            const string holidayId = "NEWYEARSDAY-02";
+            const string HolidayId = "NEWYEARSDAY-02";
 
-            this.AssertObservedDate(2012, holidayId, 2012, 1, 2);
-            this.AssertSubdivisionCodes(2012, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-EX");
+            this.AssertObservedDate(2012, HolidayId, 2012, 1, 2);
+            this.AssertSubdivisionCodes(2012, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-EX");
 
-            this.AssertObservedDate(2017, holidayId, 2017, 1, 2);
-            this.AssertSubdivisionCodes(2017, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-MC");
+            this.AssertObservedDate(2017, HolidayId, 2017, 1, 2);
+            this.AssertSubdivisionCodes(2017, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-MC");
 
-            this.AssertObservedDate(2023, holidayId, 2023, 1, 2);
-            this.AssertSubdivisionCodes(2023, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-MC");
+            this.AssertObservedDate(2023, HolidayId, 2023, 1, 2);
+            this.AssertSubdivisionCodes(2023, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-MC");
 
-            this.AssertNoHoliday(2011, holidayId);
-            this.AssertNoHoliday(2013, holidayId);
-            this.AssertNoHoliday(2016, holidayId);
-            this.AssertNoHoliday(2018, holidayId);
-            this.AssertNoHoliday(2022, holidayId);
-            this.AssertNoHoliday(2024, holidayId);
+            this.AssertNoHoliday(2011, HolidayId);
+            this.AssertNoHoliday(2013, HolidayId);
+            this.AssertNoHoliday(2016, HolidayId);
+            this.AssertNoHoliday(2018, HolidayId);
+            this.AssertNoHoliday(2022, HolidayId);
+            this.AssertNoHoliday(2024, HolidayId);
         }
 
         [TestMethod]
         public void TestEpiphanySubstituteMonday()
         {
-            const string holidayId = "EPIPHANY-02";
+            const string HolidayId = "EPIPHANY-02";
 
-            this.AssertObservedDate(2013, holidayId, 2013, 1, 7);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC");
+            this.AssertObservedDate(2013, HolidayId, 2013, 1, 7);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 1, 7);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC");
+            this.AssertObservedDate(2019, HolidayId, 2019, 1, 7);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC");
 
-            this.AssertNoHoliday(2012, holidayId);
-            this.AssertNoHoliday(2014, holidayId);
-            this.AssertNoHoliday(2018, holidayId);
-            this.AssertNoHoliday(2020, holidayId);
+            this.AssertNoHoliday(2012, HolidayId);
+            this.AssertNoHoliday(2014, HolidayId);
+            this.AssertNoHoliday(2018, HolidayId);
+            this.AssertNoHoliday(2020, HolidayId);
         }
 
         [TestMethod]
         public void TestLabourDaySubstituteMonday()
         {
-            const string holidayId = "LABOURDAY-02";
+            const string HolidayId = "LABOURDAY-02";
 
-            this.AssertObservedDate(2011, holidayId, 2011, 5, 2);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-VC", "ES-EX", "ES-MC");
+            this.AssertObservedDate(2011, HolidayId, 2011, 5, 2);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-VC", "ES-EX", "ES-MC");
 
-            this.AssertObservedDate(2016, holidayId, 2016, 5, 2);
-            this.AssertSubdivisionCodes(2016, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CL", "ES-EX");
+            this.AssertObservedDate(2016, HolidayId, 2016, 5, 2);
+            this.AssertSubdivisionCodes(2016, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CL", "ES-EX");
 
-            this.AssertObservedDate(2022, holidayId, 2022, 5, 2);
-            this.AssertSubdivisionCodes(2022, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX", "ES-MC");
+            this.AssertObservedDate(2022, HolidayId, 2022, 5, 2);
+            this.AssertSubdivisionCodes(2022, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX", "ES-MC");
 
-            this.AssertNoHoliday(2010, holidayId);
-            this.AssertNoHoliday(2012, holidayId);
-            this.AssertNoHoliday(2015, holidayId);
-            this.AssertNoHoliday(2017, holidayId);
-            this.AssertNoHoliday(2021, holidayId);
-            this.AssertNoHoliday(2023, holidayId);
+            this.AssertNoHoliday(2010, HolidayId);
+            this.AssertNoHoliday(2012, HolidayId);
+            this.AssertNoHoliday(2015, HolidayId);
+            this.AssertNoHoliday(2017, HolidayId);
+            this.AssertNoHoliday(2021, HolidayId);
+            this.AssertNoHoliday(2023, HolidayId);
         }
 
         [TestMethod]
         public void TestAssumptionSubstituteMonday()
         {
-            const string holidayId = "ASSUMPTION-02";
+            const string HolidayId = "ASSUMPTION-02";
 
-            this.AssertObservedDate(2010, holidayId, 2010, 8, 16);
-            this.AssertSubdivisionCodes(2010, holidayId, "ES-AN", "ES-AR", "ES-AS");
+            this.AssertObservedDate(2010, HolidayId, 2010, 8, 16);
+            this.AssertSubdivisionCodes(2010, HolidayId, "ES-AN", "ES-AR", "ES-AS");
 
-            this.AssertObservedDate(2021, holidayId, 2021, 8, 16);
-            this.AssertSubdivisionCodes(2021, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CL");
+            this.AssertObservedDate(2021, HolidayId, 2021, 8, 16);
+            this.AssertSubdivisionCodes(2021, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CL");
 
-            this.AssertObservedDate(2027, holidayId, 2027, 8, 16);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CL", "ES-MD");
+            this.AssertObservedDate(2027, HolidayId, 2027, 8, 16);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CL", "ES-MD");
 
-            this.AssertNoHoliday(2009, holidayId);
-            this.AssertNoHoliday(2011, holidayId);
-            this.AssertNoHoliday(2020, holidayId);
-            this.AssertNoHoliday(2022, holidayId);
-            this.AssertNoHoliday(2026, holidayId);
-            this.AssertNoHoliday(2028, holidayId);
+            this.AssertNoHoliday(2009, HolidayId);
+            this.AssertNoHoliday(2011, HolidayId);
+            this.AssertNoHoliday(2020, HolidayId);
+            this.AssertNoHoliday(2022, HolidayId);
+            this.AssertNoHoliday(2026, HolidayId);
+            this.AssertNoHoliday(2028, HolidayId);
         }
 
         [TestMethod]
         public void TestAssumptionSubstituteExtremadura()
         {
-            const string holidayId = "ASSUMPTION-03";
+            const string HolidayId = "ASSUMPTION-03";
 
-            this.AssertObservedDate(2027, holidayId, 2027, 10, 11);
-            this.AssertSubdivisionCodes(2027, holidayId, "ES-EX");
+            this.AssertObservedDate(2027, HolidayId, 2027, 10, 11);
+            this.AssertSubdivisionCodes(2027, HolidayId, "ES-EX");
 
-            this.AssertNoHoliday(2021, holidayId);
-            this.AssertNoHoliday(2026, holidayId);
-            this.AssertNoHoliday(2028, holidayId);
+            this.AssertNoHoliday(2021, HolidayId);
+            this.AssertNoHoliday(2026, HolidayId);
+            this.AssertNoHoliday(2028, HolidayId);
         }
 
         [TestMethod]
         public void TestNationalDayOfSpainSubstituteMonday()
         {
-            const string holidayId = "NATIONALDAYOFSPAIN-02";
+            const string HolidayId = "NATIONALDAYOFSPAIN-02";
 
-            this.AssertObservedDate(2014, holidayId, 2014, 10, 13);
-            this.AssertSubdivisionCodes(2014, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX");
+            this.AssertObservedDate(2014, HolidayId, 2014, 10, 13);
+            this.AssertSubdivisionCodes(2014, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX");
 
-            this.AssertObservedDate(2025, holidayId, 2025, 10, 13);
-            this.AssertSubdivisionCodes(2025, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX");
+            this.AssertObservedDate(2025, HolidayId, 2025, 10, 13);
+            this.AssertSubdivisionCodes(2025, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX");
 
-            this.AssertNoHoliday(2013, holidayId);
-            this.AssertNoHoliday(2015, holidayId);
-            this.AssertNoHoliday(2024, holidayId);
-            this.AssertNoHoliday(2026, holidayId);
+            this.AssertNoHoliday(2013, HolidayId);
+            this.AssertNoHoliday(2015, HolidayId);
+            this.AssertNoHoliday(2024, HolidayId);
+            this.AssertNoHoliday(2026, HolidayId);
         }
 
         [TestMethod]
         public void TestAllSaintsDaySubstituteMonday()
         {
-            const string holidayId = "ALLSAINTSDAY-02";
+            const string HolidayId = "ALLSAINTSDAY-02";
 
-            this.AssertObservedDate(2015, holidayId, 2015, 11, 2);
-            this.AssertSubdivisionCodes(2015, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CL", "ES-EX", "ES-GA");
+            this.AssertObservedDate(2015, HolidayId, 2015, 11, 2);
+            this.AssertSubdivisionCodes(2015, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CL", "ES-EX", "ES-GA");
 
-            this.AssertObservedDate(2020, holidayId, 2020, 11, 2);
-            this.AssertSubdivisionCodes(2020, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX", "ES-MD");
+            this.AssertObservedDate(2020, HolidayId, 2020, 11, 2);
+            this.AssertSubdivisionCodes(2020, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX", "ES-MD");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 11, 2);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CM", "ES-CL", "ES-EX", "ES-MD", "ES-NC");
+            this.AssertObservedDate(2026, HolidayId, 2026, 11, 2);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CN", "ES-CM", "ES-CL", "ES-EX", "ES-MD", "ES-NC");
 
-            this.AssertNoHoliday(2016, holidayId);
-            this.AssertNoHoliday(2021, holidayId);
-            this.AssertNoHoliday(2025, holidayId);
-            this.AssertNoHoliday(2027, holidayId);
+            this.AssertNoHoliday(2016, HolidayId);
+            this.AssertNoHoliday(2021, HolidayId);
+            this.AssertNoHoliday(2025, HolidayId);
+            this.AssertNoHoliday(2027, HolidayId);
         }
 
         [TestMethod]
         public void TestConstitutionDaySubstituteMonday()
         {
-            const string holidayId = "CONSTITUTIONDAY-02";
+            const string HolidayId = "CONSTITUTIONDAY-02";
 
-            this.AssertObservedDate(2015, holidayId, 2015, 12, 7);
-            this.AssertSubdivisionCodes(2015, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CM", "ES-CL", "ES-EX", "ES-MC", "ES-RI", "ES-VC");
+            this.AssertObservedDate(2015, HolidayId, 2015, 12, 7);
+            this.AssertSubdivisionCodes(2015, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CM", "ES-CL", "ES-EX", "ES-MC", "ES-RI", "ES-VC");
 
-            this.AssertObservedDate(2020, holidayId, 2020, 12, 7);
-            this.AssertSubdivisionCodes(2020, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC", "ES-RI");
+            this.AssertObservedDate(2020, HolidayId, 2020, 12, 7);
+            this.AssertSubdivisionCodes(2020, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC", "ES-RI");
 
-            this.AssertObservedDate(2026, holidayId, 2026, 12, 7);
-            this.AssertSubdivisionCodes(2026, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-RI");
+            this.AssertObservedDate(2026, HolidayId, 2026, 12, 7);
+            this.AssertSubdivisionCodes(2026, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-RI");
 
-            this.AssertNoHoliday(2016, holidayId);
-            this.AssertNoHoliday(2021, holidayId);
-            this.AssertNoHoliday(2025, holidayId);
-            this.AssertNoHoliday(2027, holidayId);
+            this.AssertNoHoliday(2016, HolidayId);
+            this.AssertNoHoliday(2021, HolidayId);
+            this.AssertNoHoliday(2025, HolidayId);
+            this.AssertNoHoliday(2027, HolidayId);
         }
 
         [TestMethod]
         public void TestImmaculateConceptionSubstituteMonday()
         {
-            const string holidayId = "IMMACULATECONCEPTION-02";
+            const string HolidayId = "IMMACULATECONCEPTION-02";
 
-            this.AssertObservedDate(2013, holidayId, 2013, 12, 9);
-            this.AssertSubdivisionCodes(2013, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX", "ES-MC", "ES-RI");
+            this.AssertObservedDate(2013, HolidayId, 2013, 12, 9);
+            this.AssertSubdivisionCodes(2013, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX", "ES-MC", "ES-RI");
 
-            this.AssertObservedDate(2019, holidayId, 2019, 12, 9);
-            this.AssertSubdivisionCodes(2019, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-CL", "ES-EX", "ES-MD", "ES-RI");
+            this.AssertObservedDate(2019, HolidayId, 2019, 12, 9);
+            this.AssertSubdivisionCodes(2019, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-CL", "ES-EX", "ES-MD", "ES-RI");
 
-            this.AssertObservedDate(2024, holidayId, 2024, 12, 9);
-            this.AssertSubdivisionCodes(2024, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX", "ES-MC");
+            this.AssertObservedDate(2024, HolidayId, 2024, 12, 9);
+            this.AssertSubdivisionCodes(2024, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-CL", "ES-EX", "ES-MC");
 
-            this.AssertNoHoliday(2012, holidayId);
-            this.AssertNoHoliday(2014, holidayId);
-            this.AssertNoHoliday(2018, holidayId);
-            this.AssertNoHoliday(2020, holidayId);
-            this.AssertNoHoliday(2023, holidayId);
-            this.AssertNoHoliday(2025, holidayId);
+            this.AssertNoHoliday(2012, HolidayId);
+            this.AssertNoHoliday(2014, HolidayId);
+            this.AssertNoHoliday(2018, HolidayId);
+            this.AssertNoHoliday(2020, HolidayId);
+            this.AssertNoHoliday(2023, HolidayId);
+            this.AssertNoHoliday(2025, HolidayId);
         }
 
         [TestMethod]
         public void TestChristmasDaySubstituteMonday()
         {
-            const string holidayId = "CHRISTMASDAY-02";
+            const string HolidayId = "CHRISTMASDAY-02";
 
-            this.AssertObservedDate(2011, holidayId, 2011, 12, 26);
-            this.AssertSubdivisionCodes(2011, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CL", "ES-EX", "ES-NC");
+            this.AssertObservedDate(2011, HolidayId, 2011, 12, 26);
+            this.AssertSubdivisionCodes(2011, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CL", "ES-EX", "ES-NC");
 
-            this.AssertObservedDate(2016, holidayId, 2016, 12, 26);
-            this.AssertSubdivisionCodes(2016, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC", "ES-VC");
+            this.AssertObservedDate(2016, HolidayId, 2016, 12, 26);
+            this.AssertSubdivisionCodes(2016, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC", "ES-VC");
 
-            this.AssertObservedDate(2022, holidayId, 2022, 12, 26);
-            this.AssertSubdivisionCodes(2022, holidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC", "ES-RI");
+            this.AssertObservedDate(2022, HolidayId, 2022, 12, 26);
+            this.AssertSubdivisionCodes(2022, HolidayId, "ES-AN", "ES-AR", "ES-AS", "ES-IB", "ES-CN", "ES-CB", "ES-CM", "ES-CL", "ES-EX", "ES-MD", "ES-MC", "ES-NC", "ES-RI");
 
-            this.AssertNoHoliday(2010, holidayId);
-            this.AssertNoHoliday(2012, holidayId);
-            this.AssertNoHoliday(2015, holidayId);
-            this.AssertNoHoliday(2017, holidayId);
-            this.AssertNoHoliday(2021, holidayId);
-            this.AssertNoHoliday(2023, holidayId);
+            this.AssertNoHoliday(2010, HolidayId);
+            this.AssertNoHoliday(2012, HolidayId);
+            this.AssertNoHoliday(2015, HolidayId);
+            this.AssertNoHoliday(2017, HolidayId);
+            this.AssertNoHoliday(2021, HolidayId);
+            this.AssertNoHoliday(2023, HolidayId);
         }
 
         [TestMethod]
