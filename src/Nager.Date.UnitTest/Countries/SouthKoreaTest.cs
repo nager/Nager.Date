@@ -69,7 +69,7 @@ namespace Nager.Date.UnitTest.Countries
         [DataRow(2026, 2026, 5, 25)] //Sunday, substituted by Monday
         [DataRow(2027, 2027, 5, 13)]
         [DataRow(2028, 2028, 5, 2)]
-        [DataRow(2036, 2036, 5, 6)] //Saturday, Monday is the substitute holiday of Children's Day, substituted by Tuesday
+        [DataRow(2036, 2036, 5, 6)] //Saturday, Monday is Children's Day, substituted by Tuesday
         [DataRow(2039, 2039, 5, 3)] //Saturday, Monday is the substitute holiday of Labour Day, substituted by Tuesday
         [DataRow(2044, 2044, 5, 6)] //Same day as Children's Day, substituted by the next non-holiday
         public void TestBuddhasBirthday(int year, int observedYear, int month, int day)
@@ -79,7 +79,6 @@ namespace Nager.Date.UnitTest.Countries
 
         [TestMethod]
         [DataRow(2025, 2025, 5, 5)]
-        [DataRow(2036, 2036, 5, 5)]
         [DataRow(2044, 2044, 5, 5)]
         public void TestChildrensDayOnSameDayAsBuddhasBirthday(int year, int observedYear, int month, int day)
         {
@@ -123,6 +122,57 @@ namespace Nager.Date.UnitTest.Countries
             this.AssertObservedDate(1976, "ARMEDFORCESDAY-01", 1976, 10, 1);
             this.AssertObservedDate(1990, "ARMEDFORCESDAY-01", 1990, 10, 1);
             this.AssertNoHoliday(1991, "ARMEDFORCESDAY-01");
+        }
+
+        [TestMethod]
+        [DataRow(2017, "석가탄신일")]
+        [DataRow(2018, "부처님 오신 날")] //Renamed by Presidential Decree No. 28394 (2017-10-17)
+        public void TestBuddhasBirthdayLocalName(int year, string expectedLocalName)
+        {
+            var holiday = HolidaySystem.GetHolidays(year, CountryCode.KR).Single(o => o.Id.EndsWith("BUDDHASBIRTHDAY-01"));
+
+            Assert.AreEqual(expectedLocalName, holiday.LocalName);
+        }
+
+        [TestMethod]
+        public void TestBuddhasBirthdayAndChildrensDaySince1975()
+        {
+            //Public holidays since Presidential Decree No. 7538 (1975-01-27)
+            this.AssertNoHoliday(1974, "BUDDHASBIRTHDAY-01");
+            this.AssertNoHoliday(1974, "CHILDRENSDAY-01");
+
+            this.AssertObservedDate(1975, "BUDDHASBIRTHDAY-01", 1975, 5, 18);
+            this.AssertObservedDate(1975, "CHILDRENSDAY-01", 1975, 5, 5);
+        }
+
+        [TestMethod]
+        public void TestMemorialDaySince1956()
+        {
+            //Public holiday since the amendment of 1956-04-19
+            this.AssertNoHoliday(1955, "MEMORIALDAY-01");
+            this.AssertObservedDate(1956, "MEMORIALDAY-01", 1956, 6, 6);
+        }
+
+        [TestMethod]
+        public void TestUnitedNationsDay()
+        {
+            //Public holiday since the amendment of 1950-09-18, removed by Presidential Decree No. 8235 (1976-09-03)
+            this.AssertObservedDate(1950, "UNITEDNATIONSDAY-01", 1950, 10, 24);
+            this.AssertObservedDate(1975, "UNITEDNATIONSDAY-01", 1975, 10, 24);
+            this.AssertNoHoliday(1976, "UNITEDNATIONSDAY-01");
+        }
+
+        [TestMethod]
+        public void TestNextDayRule1959()
+        {
+            //Presidential Decree No. 1461 (in force from 1959-03-27): a public holiday on a Sunday, the next day is a public holiday as well
+            this.AssertObservedDate(1959, "INDEPENDENCEMOVEMENTDAY-01", 1959, 3, 1); //Sunday, before the amendment
+            this.AssertObservedDate(1959, "ARBORDAY-01", 1959, 4, 6); //Sunday
+            this.AssertObservedDate(1960, "NEWYEARSDAY-03", 1960, 1, 4); //Sunday, also for the holiday periods
+            this.AssertObservedDate(1960, "CHRISTMASDAY-01", 1960, 12, 26); //Sunday
+
+            //Abolished by State Council Decree No. 152 (in force from 1961-01-01)
+            this.AssertObservedDate(1961, "NEWYEARSDAY-01", 1961, 1, 1); //Sunday
         }
 
         [TestMethod]
@@ -331,6 +381,7 @@ namespace Nager.Date.UnitTest.Countries
         #region Election days
 
         [TestMethod]
+        [DataRow(1997, 1997, 12, 18)]
         [DataRow(2002, 2002, 12, 19)]
         [DataRow(2007, 2007, 12, 19)]
         [DataRow(2012, 2012, 12, 19)]
@@ -343,18 +394,23 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1996, 1996, 4, 11)]
+        [DataRow(2000, 2000, 4, 13)]
         [DataRow(2004, 2004, 4, 15)]
         [DataRow(2008, 2008, 4, 9)]
         [DataRow(2012, 2012, 4, 11)]
         [DataRow(2016, 2016, 4, 13)]
         [DataRow(2020, 2020, 4, 15)]
         [DataRow(2024, 2024, 4, 10)]
+        [DataRow(2028, 2028, 4, 12)] //KASI calendar 2028
         public void TestNationalAssemblyElectionDay(int year, int observedYear, int month, int day)
         {
             this.AssertObservedDate(year, "NATIONALASSEMBLYELECTIONDAY-01", observedYear, month, day);
         }
 
         [TestMethod]
+        [DataRow(1995, 1995, 6, 27)]
+        [DataRow(1998, 1998, 6, 4)]
         [DataRow(2002, 2002, 6, 13)]
         [DataRow(2006, 2006, 5, 31)]
         [DataRow(2010, 2010, 6, 2)]
@@ -368,6 +424,8 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1994)] //Election days before 1995 are not included
+        [DataRow(1999)]
         [DataRow(2001)]
         [DataRow(2023)]
         [DataRow(2027)]
