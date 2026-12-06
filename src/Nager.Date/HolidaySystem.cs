@@ -219,6 +219,7 @@ namespace Nager.Date
                 { CountryCode.UM, new Lazy<IHolidayProvider>(() => new UnitedStatesMinorOutlyingIslandsHolidayProvider())},
                 { CountryCode.US, new Lazy<IHolidayProvider>(() => new UnitedStatesHolidayProvider(_catholicProvider))},
                 { CountryCode.UY, new Lazy<IHolidayProvider>(() => new UruguayHolidayProvider(_catholicProvider))},
+                { CountryCode.UZ, new Lazy<IHolidayProvider>(() => new UzbekistanHolidayProvider())},
                 { CountryCode.VA, new Lazy<IHolidayProvider>(() => new VaticanCityHolidayProvider(_catholicProvider))},
                 { CountryCode.VC, new Lazy<IHolidayProvider>(() => new SaintVincentAndTheGrenadinesHolidayProvider(_catholicProvider))},
                 { CountryCode.VE, new Lazy<IHolidayProvider>(() => new VenezuelaHolidayProvider(_catholicProvider))},
