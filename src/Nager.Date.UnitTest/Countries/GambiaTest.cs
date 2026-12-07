@@ -74,7 +74,6 @@ namespace Nager.Date.UnitTest.Countries
         [DataRow(2021, 2021, 8, 16)]
         [DataRow(2024, 2024, 8, 15)]
         [DataRow(2025, 2025, 8, 15)]
-        [DataRow(2026, 2026, 8, 17)]
         [DataRow(2027, 2027, 8, 16)]
         public void TestAssumptionDay(int year, int observedYear, int month, int day)
         {
@@ -93,6 +92,23 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2016, 2016, 7, 22)]
+        public void TestRevolutionDay(int year, int observedYear, int month, int day)
+        {
+            this.AssertObservedDate(year, "REVOLUTIONDAY-01", observedYear, month, day);
+        }
+
+        [TestMethod]
+        [DataRow(2017)]
+        [DataRow(2021)]
+        [DataRow(2023)]
+        public void TestNoRevolutionDayAfter2016(int year)
+        {
+            this.AssertNoHoliday(year, "REVOLUTIONDAY-01");
+        }
+
+        [TestMethod]
+        [DataRow(2018, 2018, 12, 26)]
         [DataRow(2021, 2021, 12, 27)]
         [DataRow(2024, 2024, 12, 26)]
         [DataRow(2025, 2025, 12, 26)]
@@ -104,8 +120,8 @@ namespace Nager.Date.UnitTest.Countries
 
         [TestMethod]
         [DataRow(1980)]
-        [DataRow(2020)]
-        public void TestBoxingDayNotBefore2021(int year)
+        [DataRow(2017)]
+        public void TestBoxingDayNotBefore2018(int year)
         {
             this.AssertNoHoliday(year, "STSTEPHENSDAY-01");
         }

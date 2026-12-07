@@ -89,15 +89,6 @@ namespace Nager.Date.HolidayProviders
                 },
                 new HolidaySpecification
                 {
-                    Id = "REVOLUTIONDAY-01",
-                    Date = new DateTime(year, 7, 22),
-                    EnglishName = "Revolution Day",
-                    LocalName = "Revolution Day",
-                    HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = weekendObservedRuleSet,
-                },
-                new HolidaySpecification
-                {
                     Id = "ASSUMPTIONDAY-01",
                     Date = new DateTime(year, 8, 15),
                     EnglishName = "Assumption Day",
@@ -118,16 +109,38 @@ namespace Nager.Date.HolidayProviders
                 this._catholicProvider.EasterMonday("Easter Monday", year)
             };
 
+            holidaySpecifications.AddIfNotNull(this.RevolutionDay(year));
             holidaySpecifications.AddIfNotNull(this.BoxingDay(year, weekendObservedRuleSet));
 
             return holidaySpecifications;
         }
 
+        private HolidaySpecification? RevolutionDay(int year)
+        {
+            //Revolution Day (22 July, coup of 1994) is no longer observed since the change of government in 2017.
+            //It is missing in the Office of the President Media Advisory on Public Holidays (2021)
+            //and has not been declared since 2017.
+            if (year > 2016)
+            {
+                return null;
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "REVOLUTIONDAY-01",
+                Date = new DateTime(year, 7, 22),
+                EnglishName = "Revolution Day",
+                LocalName = "Revolution Day",
+                HolidayTypes = HolidayTypes.Public,
+            };
+        }
+
         private HolidaySpecification? BoxingDay(int year, ObservedRuleSet? observedRuleSet)
         {
-            //Boxing Day is listed in the Office of the President Media Advisory on Public Holidays (2021)
-            //and declared in 2024 and 2025. The year of introduction is unknown, 2021 is the earliest official evidence.
-            if (year < 2021)
+            //Boxing Day was declared together with Christmas Day by State House in 2018 and is listed in the
+            //Office of the President Media Advisory on Public Holidays (2021).
+            //The year of introduction is unknown, 2018 is the earliest official evidence.
+            if (year < 2018)
             {
                 return null;
             }
@@ -149,11 +162,13 @@ namespace Nager.Date.HolidayProviders
             return
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_the_Gambia",
+                "https://www.archive.statehouse.gm/node/917", //2018 (Christmas and Boxing Day)
                 "https://op.gov.gm/media-advisory-public-holidays", //2021, weekend rule
-                "https://op.gov.gm/office-president-announces-christmas-and-new-year-public-holidays", //2024 or 2025 (Christmas and Boxing Day)
-                "https://op.gov.gm/office-president-announces-christmas-and-new-year-public-holidays-0", //2024 or 2025 (Christmas and Boxing Day)
+                "https://op.gov.gm/christmas-and-new-year-public-holidays", //2021 (Monday 27 December 2021 and Monday 3 January 2022)
+                "https://op.gov.gm/office-president-announces-christmas-and-new-year-public-holidays", //2024 (Christmas and Boxing Day)
+                "https://op.gov.gm/office-president-announces-christmas-and-new-year-public-holidays-0", //2025 (Christmas and Boxing Day)
                 "https://op.gov.gm/declaration-friday-29th-march-and-1st-april-2024-public-holidays", //2024
-                "https://www.op.gov.gm/declaration-wednesday-1st-may-2024-public-holiday", //2024
+                "https://op.gov.gm/declaration-wednesday-1st-may-2024-public-holiday", //2024
                 "https://op.gov.gm/declaration-tuesday-18th-february-2025-public-holiday", //2025
                 "https://op.gov.gm/monday-26th-may-2025-declared-public-holiday", //2025
                 "https://op.gov.gm/president-barrow-declares-assumption-day-public-holiday", //2022
