@@ -63,7 +63,7 @@ namespace Nager.Date.HolidayProviders
                     Date = midsummerEve,
                     EnglishName = "Midsummer Eve",
                     LocalName = "Midsommarafton",
-                    HolidayTypes = HolidayTypes.Public,
+                    HolidayTypes = HolidayTypes.Bank | HolidayTypes.Optional,
                 },
                 new HolidaySpecification
                 {
@@ -87,7 +87,7 @@ namespace Nager.Date.HolidayProviders
                     Date = new DateTime(year, 12, 24),
                     EnglishName = "Christmas Eve",
                     LocalName = "Julafton",
-                    HolidayTypes = HolidayTypes.Public,
+                    HolidayTypes = HolidayTypes.Bank | HolidayTypes.Optional,
                 },
                 new HolidaySpecification
                 {
@@ -111,7 +111,7 @@ namespace Nager.Date.HolidayProviders
                     Date = new DateTime(year, 12, 31),
                     EnglishName = "New Year's Eve",
                     LocalName = "Nyårsafton",
-                    HolidayTypes = HolidayTypes.Public,
+                    HolidayTypes = HolidayTypes.Bank | HolidayTypes.Optional,
                 },
                 this._catholicProvider.GoodFriday("Långfredagen", year),
                 this._catholicProvider.EasterSunday("Påskdagen", year),
@@ -152,7 +152,11 @@ namespace Nager.Date.HolidayProviders
         {
             return
             [
-                "https://en.wikipedia.org/wiki/Public_holidays_in_Sweden"
+                "https://en.wikipedia.org/wiki/Public_holidays_in_Sweden",
+                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1989253-om-allmanna-helgdagar_sfs-1989-253/", // Public holidays (allmänna helgdagar)
+                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/", // § 3 a, Midsummer Eve, Christmas Eve and New Year's Eve are equated with Sunday
+                "https://www.riksbank.se/globalassets/media/rix/villkor-for-rix-och-penningpolitiska-instrument.pdf", // RIX bank days (Bankdagar)
+                "https://www.financesweden.se/for-bankkunder/oevriga-fragor/bankfria-helgdagar-2026-och-2027/" // Bank holidays 2026 and 2027
             ];
         }
     }
