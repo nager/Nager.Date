@@ -57,6 +57,9 @@ namespace Nager.Date.HolidayProviders
                     LocalName = "Första maj",
                     HolidayTypes = HolidayTypes.Public,
                 },
+                // Midsummer Eve, Christmas Eve and New Year's Eve are not public holidays: they are not in the list of
+                // allmänna helgdagar in Lag (1989:253) § 1. They are not bank days either (Sveriges riksbank, Villkor för RIX,
+                // definition of Bankdagar) and are counted like a Sunday for vacation days (Semesterlag (1977:480) § 3 a).
                 new HolidaySpecification
                 {
                     Id = "MIDSUMMEREVE-01",
