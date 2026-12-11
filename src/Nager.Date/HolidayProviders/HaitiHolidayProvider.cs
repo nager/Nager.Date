@@ -1,3 +1,4 @@
+using Nager.Date.Extensions;
 using Nager.Date.Models;
 using Nager.Date.ReligiousProviders;
 using System;
@@ -156,7 +157,28 @@ namespace Nager.Date.HolidayProviders
                 this._catholicProvider.CorpusChristi("Fête-Dieu", year)
             };
 
+            holidaySpecifications.AddIfNotNull(this.DessalinesBirthday(year));
+
             return holidaySpecifications;
+        }
+
+        private HolidaySpecification? DessalinesBirthday(int year)
+        {
+            //Introduced by the arrêté of 17 September 2020 declaring 20 September "Jour de Dessalines"
+            //(Primature communiqué of 15 September 2023)
+            if (year < 2020)
+            {
+                return null;
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "DESSALINESBIRTHDAY-01",
+                Date = new DateTime(year, 9, 20),
+                EnglishName = "Dessalines' Birthday",
+                LocalName = "Jour de Dessalines",
+                HolidayTypes = HolidayTypes.Public,
+            };
         }
 
         /// <inheritdoc/>
@@ -165,6 +187,9 @@ namespace Nager.Date.HolidayProviders
             return
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Haiti",
+                "https://www.wipo.int/wipolex/en/legislation/details/7837", //Constitution 1987, Art. 275-1 national holidays (copy of the text in WIPO Lex)
+                "https://www.primature.gouv.ht/ladministration-publique-les-ecoles-le-commerce-et-lindustrie-chomeront-le-mercredi-20-septempre-2023/", //2023 Jour de Dessalines (20 September), arrêté of 17 September 2020
+                "https://www.primature.gouv.ht/communique-4/", //2024 Corpus Christi, decree of 23 May 1989 on legal holidays
             ];
         }
     }
