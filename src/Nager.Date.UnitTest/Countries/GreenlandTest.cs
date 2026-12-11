@@ -8,7 +8,7 @@ namespace Nager.Date.UnitTest.Countries
 {
     /// <summary>
     /// Tests for the Greenland holiday provider (2008-2034).
-    /// Every expected value refers to one of the official sources [A]-[K] listed in the remarks.
+    /// Every expected value refers to one of the official sources [A]-[M] listed in the remarks.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -45,6 +45,10 @@ namespace Nager.Date.UnitTest.Countries
     /// https://www.bankivik.gl/-/media/banknordik/files/priser-og-vilkaar/gl/saerlige-betingelser-for-privatkunder/vilkarbetalingskonti_regler_privatkunder_gl.pdf</description></item>
     /// <item><description>[K] Danmarks Nationalbank, Banklukkedage: 5 June is a bank closing day (2026)
     /// https://www.nationalbanken.dk/da/vores-arbejde/stabile-priser-pengepolitik-og-dansk-oekonomi/banklukkedage</description></item>
+    /// <item><description>[L] Naalakkersuisut, § 37-svar 202/2020: Cirkulære nr. 3/92 grants time off to Home Rule and municipal staff "på dagene 1. maj, 5. juni og 21. juni"
+    /// https://ina.gl/media/uj4ht2t2/202_2020_officiel_maerkedag_ppol_svar.pdf</description></item>
+    /// <item><description>[M] Overenskomst Grønlands Erhverv, lærlinge 2023-2026, § helligdage: "Arbejdernes internationale kampdag 1. Maj (betales som 1/1 søgnehelligdag)"
+    /// https://www.kti.gl/media/ac39c129-e595-4700-95a3-28cfec736d87/wPAaJQ/Overenskomst/OVERENSKOMST%20L%C3%86RLINGE%202023%20Prod_Bygn_2023_2026_DK-1.pdf</description></item>
     /// </list>
     /// </remarks>
     [TestClass]
@@ -186,6 +190,40 @@ namespace Nager.Date.UnitTest.Countries
         {
             //Flag day [A][B], full day off [F], bank closing day [H]
             this.AssertObservedDate(year, "ULLORTUNEQ-01", observedYear, month, day);
+        }
+
+        [TestMethod]
+        [DataRow(2008, 2008, 5, 1)]
+        [DataRow(2009, 2009, 5, 1)]
+        [DataRow(2010, 2010, 5, 1)]
+        [DataRow(2011, 2011, 5, 1)]
+        [DataRow(2012, 2012, 5, 1)]
+        [DataRow(2013, 2013, 5, 1)]
+        [DataRow(2014, 2014, 5, 1)]
+        [DataRow(2015, 2015, 5, 1)]
+        [DataRow(2016, 2016, 5, 1)]
+        [DataRow(2017, 2017, 5, 1)]
+        [DataRow(2018, 2018, 5, 1)]
+        [DataRow(2019, 2019, 5, 1)]
+        [DataRow(2020, 2020, 5, 1)]
+        [DataRow(2021, 2021, 5, 1)]
+        [DataRow(2022, 2022, 5, 1)]
+        [DataRow(2023, 2023, 5, 1)]
+        [DataRow(2024, 2024, 5, 1)]
+        [DataRow(2025, 2025, 5, 1)]
+        [DataRow(2026, 2026, 5, 1)]
+        [DataRow(2027, 2027, 5, 1)]
+        [DataRow(2028, 2028, 5, 1)]
+        [DataRow(2029, 2029, 5, 1)]
+        [DataRow(2030, 2030, 5, 1)]
+        [DataRow(2031, 2031, 5, 1)]
+        [DataRow(2032, 2032, 5, 1)]
+        [DataRow(2033, 2033, 5, 1)]
+        [DataRow(2034, 2034, 5, 1)]
+        public void TestLabourDay(int year, int observedYear, int month, int day)
+        {
+            //Flag day [A][B], time off for public employees [G][L], depends on the collective agreement in the private sector [M]
+            this.AssertObservedDate(year, "LABOURDAY-01", observedYear, month, day);
         }
 
         [TestMethod]
@@ -655,6 +693,19 @@ namespace Nager.Date.UnitTest.Countries
 
         [TestMethod]
         [DataRow(2008)]
+        [DataRow(2019)]
+        [DataRow(2025)]
+        [DataRow(2026)]
+        [DataRow(2027)]
+        [DataRow(2034)]
+        public void TestLabourDayIsNotAPublicOrBankHoliday(int year)
+        {
+            //Time off for public employees [G][L], optional in the private sector [M]; no church holiday [C], not a bank closing day [H]
+            this.AssertHolidayTypes(year, "LABOURDAY-01", HolidayTypes.Authorities | HolidayTypes.Optional);
+        }
+
+        [TestMethod]
+        [DataRow(2008)]
         [DataRow(2026)]
         [DataRow(2027)]
         [DataRow(2028)]
@@ -685,13 +736,14 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2025, 5, 1, false)]
         [DataRow(2026, 1, 1, true)]
         [DataRow(2026, 1, 6, false)]
         [DataRow(2026, 4, 2, true)]
         [DataRow(2026, 4, 3, true)]
         [DataRow(2026, 4, 5, true)]
         [DataRow(2026, 4, 6, true)]
-        [DataRow(2026, 5, 1, true)]
+        [DataRow(2026, 5, 1, true)] //General Prayer Day
         [DataRow(2026, 5, 14, true)]
         [DataRow(2026, 5, 15, false)]
         [DataRow(2026, 5, 24, true)]
@@ -725,7 +777,7 @@ namespace Nager.Date.UnitTest.Countries
         public void ChecksIsPublicHoliday(int year, int month, int day, bool expectedIsPublicHoliday)
         {
             //Church holidays [C][D] and National Day [F] are public holidays,
-            //6 January [G], Friday after Ascension Day, 24 and 31 December [H] and 5 June [I][J] are not
+            //6 January [G], 1 May [L], Friday after Ascension Day, 24 and 31 December [H] and 5 June [I][J] are not
             var date = new DateTime(year, month, day);
             var isPublicHoliday = HolidaySystem.IsPublicHoliday(date, CountryCode.GL);
             Assert.AreEqual(expectedIsPublicHoliday, isPublicHoliday, date.ToString("yyyy-MM-dd"));

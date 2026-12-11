@@ -112,6 +112,7 @@ namespace Nager.Date.HolidayProviders
             };
 
             holidaySpecifications.AddIfNotNull(this.Epiphany(year));
+            holidaySpecifications.AddIfNotNull(this.LabourDay(year));
 
             return holidaySpecifications;
         }
@@ -132,6 +133,24 @@ namespace Nager.Date.HolidayProviders
             };
         }
 
+        private HolidaySpecification LabourDay(int year)
+        {
+            // 1 May (Arbejderdagen, anniversary of the introduction of Home Rule) is an official flag day
+            // (Hjemmestyrets bekendtgørelse nr. 26 af 11.11.2008 om flagdage) but not a church holiday and not a bank closing day.
+            // Home Rule and municipal staff get time off under Cirkulære nr. 3/92 (Naalakkersuisut, § 37-svar 202/2020),
+            // state employees in Greenland from 12:00 (Medarbejder- og Kompetencestyrelsen, Medst.nr. 004-26).
+            // In the private sector it depends on the collective agreement (e.g. paid as a full holiday).
+
+            return new HolidaySpecification
+            {
+                Id = "LABOURDAY-01",
+                Date = new DateTime(year, 5, 1),
+                EnglishName = "Labour Day",
+                LocalName = "Sulisartut ulluat",
+                HolidayTypes = HolidayTypes.Authorities | HolidayTypes.Optional
+            };
+        }
+
         /// <inheritdoc/>
         public override IEnumerable<string> GetSources()
         {
@@ -148,7 +167,8 @@ namespace Nager.Date.HolidayProviders
                 "https://www.banken.gl/da/kontakt/", // Bank closing days
                 "https://www.banken.gl/media/ztudqmm1/almindelige-forretningsbetingelser-privat.pdf", // GrønlandsBANKEN terms, Grundlovsdag is not a banking day
                 "https://www.bankivik.gl/-/media/banknordik/files/priser-og-vilkaar/gl/saerlige-betingelser-for-privatkunder/vilkarbetalingskonti_regler_privatkunder_gl.pdf", // Bankivik terms, Grundlovsdag is not a banking day
-                "https://www.nationalbanken.dk/da/vores-arbejde/stabile-priser-pengepolitik-og-dansk-oekonomi/banklukkedage" // Danmarks Nationalbank closing days
+                "https://www.nationalbanken.dk/da/vores-arbejde/stabile-priser-pengepolitik-og-dansk-oekonomi/banklukkedage", // Danmarks Nationalbank closing days
+                "https://www.kti.gl/media/ac39c129-e595-4700-95a3-28cfec736d87/wPAaJQ/Overenskomst/OVERENSKOMST%20L%C3%86RLINGE%202023%20Prod_Bygn_2023_2026_DK-1.pdf" // Private sector collective agreement, 1 May paid as a holiday, 2023-2026
             ];
         }
     }
