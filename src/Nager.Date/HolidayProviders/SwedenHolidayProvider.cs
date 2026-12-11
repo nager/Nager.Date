@@ -27,8 +27,13 @@ namespace Nager.Date.HolidayProviders
         /// <inheritdoc/>
         protected override IEnumerable<HolidaySpecification> GetHolidaySpecifications(int year)
         {
+            //Lag (1989:253) om allmänna helgdagar, in force since 1990-01-01 without material changes to the previous rules
+            //(Prop. 1988/89:114). Midsummer Day and All Saints' Day are on Saturdays since 1953 (Lag 1952:48).
+
+            //Midsummer Day is the Saturday between 20 and 26 June
             var midsummerDay = DateHelper.FindDay(year, Month.June, 20, DayOfWeek.Saturday);
             var midsummerEve = midsummerDay.AddDays(-1);
+            //All Saints' Day is the Saturday between 31 October and 6 November
             var allSaintsDay = DateHelper.FindDay(year, Month.October, 31, DayOfWeek.Saturday);
 
             var holidaySpecifications = new List<HolidaySpecification>
@@ -123,18 +128,26 @@ namespace Nager.Date.HolidayProviders
                 this._catholicProvider.Pentecost("Pingstdagen", year)
             };
 
-            if (year < 2005)
-            {
-                holidaySpecifications.AddIfNotNull(this._catholicProvider.WhitMonday("Annandag Pingst", year));
-            }
-
+            holidaySpecifications.AddIfNotNull(this.WhitMonday(year));
             holidaySpecifications.AddIfNotNull(this.NationalDayOfSweden(year));
 
             return holidaySpecifications;
         }
 
+        private HolidaySpecification? WhitMonday(int year)
+        {
+            //Whit Monday ceased to be a public holiday from 2005, Lag (2004:1320), in force 2005-04-01 (Prop. 2004/05:23)
+            if (year < 2005)
+            {
+                return this._catholicProvider.WhitMonday("Annandag Pingst", year);
+            }
+
+            return null;
+        }
+
         private HolidaySpecification? NationalDayOfSweden(int year)
         {
+            //National Day is a public holiday from 2005, Lag (2004:1320), in force 2005-04-01 (Prop. 2004/05:23)
             if (year >= 2005)
             {
                 return new HolidaySpecification
@@ -156,10 +169,14 @@ namespace Nager.Date.HolidayProviders
             return
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Sweden",
-                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1989253-om-allmanna-helgdagar_sfs-1989-253/", // Public holidays (allmänna helgdagar)
-                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/", // § 3 a, Midsummer Eve, Christmas Eve and New Year's Eve are equated with Sunday
-                "https://www.riksbank.se/globalassets/media/rix/villkor-for-rix-och-penningpolitiska-instrument.pdf", // RIX bank days (Bankdagar)
-                "https://www.financesweden.se/for-bankkunder/oevriga-fragor/bankfria-helgdagar-2026-och-2027/" // Bank holidays 2026 and 2027
+                "https://rkrattsbaser.gov.se/sfst?bet=1989:253", //Lag (1989:253) om allmänna helgdagar
+                "https://rkrattsbaser.gov.se/sfsr?bet=1989:253", //Amendment register, Lag (2004:1320) in force 2005-04-01
+                "https://data.riksdagen.se/dokument/GC03114", //Prop. 1988/89:114, 1990
+                "https://data.riksdagen.se/dokument/GS0323", //Prop. 2004/05:23, 2005
+                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/", //Semesterlag (1977:480) 3 a §, Midsummer Eve, Christmas Eve and New Year's Eve are equated with Sunday
+                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1930173-om-berakning-av-lagstadgad-tid_sfs-1930-173/", //Lag (1930:173) § 2, eves listed separately from allmän helgdag
+                "https://www.riksbank.se/globalassets/media/rix/villkor-for-rix-och-penningpolitiska-instrument.pdf", //RIX terms November 2026 (in force 2026-11-16), definition of Bankdagar
+                "https://www.financesweden.se/for-bankkunder/oevriga-fragor/bankfria-helgdagar-2026-och-2027/" //Svenska Bankföreningen, bank holidays 2026 and 2027
             ];
         }
     }
