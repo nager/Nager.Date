@@ -1,3 +1,4 @@
+using Nager.Date.Extensions;
 using Nager.Date.Models;
 using Nager.Date.ReligiousProviders;
 using System;
@@ -126,30 +127,6 @@ namespace Nager.Date.HolidayProviders
                 },
                 new HolidaySpecification
                 {
-                    Id = "REPUBLICDAY-01",
-                    Date = new DateTime(year, 10, 5),
-                    EnglishName = "Republic Day",
-                    LocalName = "Implantação da República",
-                    HolidayTypes = HolidayTypes.Public,
-                },
-                new HolidaySpecification
-                {
-                    Id = "ALLSAINTSDAY-01",
-                    Date = new DateTime(year, 11, 1),
-                    EnglishName = "All Saints Day",
-                    LocalName = "Dia de Todos-os-Santos",
-                    HolidayTypes = HolidayTypes.Public,
-                },
-                new HolidaySpecification
-                {
-                    Id = "RESTORATIONINDEPENDENCE-01",
-                    Date = new DateTime(year, 12, 1),
-                    EnglishName = "Restoration of Independence",
-                    LocalName = "Restauração da Independência",
-                    HolidayTypes = HolidayTypes.Public,
-                },
-                new HolidaySpecification
-                {
                     Id = "IMMACULATECONCEPTION-01",
                     Date = new DateTime(year, 12, 8),
                     EnglishName = "Immaculate Conception",
@@ -174,11 +151,50 @@ namespace Nager.Date.HolidayProviders
                     SubdivisionCodes = ["PT-30"]
                 },
                 this._catholicProvider.GoodFriday("Sexta-feira Santa", year),
-                this._catholicProvider.EasterSunday("Domingo de Páscoa", year),
-                this._catholicProvider.CorpusChristi("Corpo de Deus", year)
+                this._catholicProvider.EasterSunday("Domingo de Páscoa", year)
             };
 
+            holidaySpecifications.AddRangeIfNotNull(this.HolidaysSuspendedFrom2013To2015(year));
+
             return holidaySpecifications;
+        }
+
+        private HolidaySpecification[] HolidaysSuspendedFrom2013To2015(int year)
+        {
+            // Law No. 23/2012 removed these four holidays from 2013 on, and Law No. 8/2016 restored them
+            if (year >= 2013 && year <= 2015)
+            {
+                return [];
+            }
+
+            return
+            [
+                new HolidaySpecification
+                {
+                    Id = "REPUBLICDAY-01",
+                    Date = new DateTime(year, 10, 5),
+                    EnglishName = "Republic Day",
+                    LocalName = "Implantação da República",
+                    HolidayTypes = HolidayTypes.Public,
+                },
+                new HolidaySpecification
+                {
+                    Id = "ALLSAINTSDAY-01",
+                    Date = new DateTime(year, 11, 1),
+                    EnglishName = "All Saints Day",
+                    LocalName = "Dia de Todos-os-Santos",
+                    HolidayTypes = HolidayTypes.Public,
+                },
+                new HolidaySpecification
+                {
+                    Id = "RESTORATIONINDEPENDENCE-01",
+                    Date = new DateTime(year, 12, 1),
+                    EnglishName = "Restoration of Independence",
+                    LocalName = "Restauração da Independência",
+                    HolidayTypes = HolidayTypes.Public,
+                },
+                this._catholicProvider.CorpusChristi("Corpo de Deus", year)
+            ];
         }
 
         /// <inheritdoc/>
@@ -187,6 +203,8 @@ namespace Nager.Date.HolidayProviders
             return
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Portugal",
+                "https://diariodarepublica.pt/dr/detalhe/lei/23-2012-178501",
+                "https://diariodarepublica.pt/dr/detalhe/lei/8-2016-74007209",
                 "https://de.wikipedia.org/wiki/ISO_3166-2:PT"
             ];
         }
