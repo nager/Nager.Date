@@ -17,7 +17,6 @@ namespace Nager.Date
             new Dictionary<CountryCode, Lazy<IWeekendProvider>>
             {
                 // https://en.wikipedia.org/wiki/Workweek_and_weekend
-                { CountryCode.AE, new Lazy<IWeekendProvider>(() => WeekendProvider.SemiUniversal) }, // since 2006 // TODO handle launch dates in weekends
                 { CountryCode.AF, new Lazy<IWeekendProvider>(() => WeekendProvider.SemiUniversal) },
                 { CountryCode.BD, new Lazy<IWeekendProvider>(() => WeekendProvider.SemiUniversal) },
                 { CountryCode.BH, new Lazy<IWeekendProvider>(() => WeekendProvider.SemiUniversal) },
