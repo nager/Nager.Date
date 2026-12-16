@@ -11,14 +11,11 @@ namespace Nager.Date.HolidayProviders
     /// </summary>
     internal sealed class TuerkiyeHolidayProvider : AbstractHolidayProvider
     {
-        private readonly HijriCalendar _hijriCalendar;
-
         /// <summary>
         /// Türkiye HolidayProvider
         /// </summary>
         public TuerkiyeHolidayProvider() : base(CountryCode.TR)
         {
-            this._hijriCalendar = new HijriCalendar();
         }
 
         /// <inheritdoc/>
@@ -176,26 +173,29 @@ namespace Nager.Date.HolidayProviders
         /// <returns></returns>
         private HolidaySpecification[] GetEidAlFitr(int year)
         {
-            if (year > this._hijriCalendar.MinSupportedDateTime.Year && year < this._hijriCalendar.MaxSupportedDateTime.Year)
+            // HijriAdjustment is changed below, so the calendar must not be shared between concurrent calls
+            var hijriCalendar = new HijriCalendar();
+
+            if (year > hijriCalendar.MinSupportedDateTime.Year && year < hijriCalendar.MaxSupportedDateTime.Year)
             {
-                this._hijriCalendar.HijriAdjustment = 0;
-                var startHijriYear = this._hijriCalendar.GetYear(new DateTime(year, 1, 1));
+                hijriCalendar.HijriAdjustment = 0;
+                var startHijriYear = hijriCalendar.GetYear(new DateTime(year, 1, 1));
 
                 var month = 10; //Shawwal
                 var items = new List<HolidaySpecification>();
 
                 for (var hijriYear = startHijriYear; hijriYear <= startHijriYear + 2; hijriYear++)
                 {
-                    if (hijriYear > this._hijriCalendar.TwoDigitYearMax)
+                    if (hijriYear > hijriCalendar.TwoDigitYearMax)
                     {
                         break;
                     }
 
                     var tentativeInfo = "";
-                    this._hijriCalendar.HijriAdjustment = 0;
+                    hijriCalendar.HijriAdjustment = 0;
                     if (_hijriAdjustments.TryGetValue((hijriYear, month), out var hirjiAdjustmentInfo))
                     {
-                        this._hijriCalendar.HijriAdjustment = hirjiAdjustmentInfo.Offset;
+                        hijriCalendar.HijriAdjustment = hirjiAdjustmentInfo.Offset;
                         if (!hirjiAdjustmentInfo.IsVerified)
                         {
                             tentativeInfo = " (Tentative Date)";
@@ -206,9 +206,9 @@ namespace Nager.Date.HolidayProviders
                         continue;
                     }
 
-                    var eidalFitrFirstDayDate = this._hijriCalendar.ToDateTime(hijriYear, month, 1, 0, 0, 0, 0);
-                    var eidalFitrSecondDayDate = this._hijriCalendar.ToDateTime(hijriYear, month, 2, 0, 0, 0, 0);
-                    var eidalFitrThirdDayDate = this._hijriCalendar.ToDateTime(hijriYear, month, 3, 0, 0, 0, 0);
+                    var eidalFitrFirstDayDate = hijriCalendar.ToDateTime(hijriYear, month, 1, 0, 0, 0, 0);
+                    var eidalFitrSecondDayDate = hijriCalendar.ToDateTime(hijriYear, month, 2, 0, 0, 0, 0);
+                    var eidalFitrThirdDayDate = hijriCalendar.ToDateTime(hijriYear, month, 3, 0, 0, 0, 0);
 
                     if (eidalFitrFirstDayDate.Year == year)
                     {
@@ -260,26 +260,29 @@ namespace Nager.Date.HolidayProviders
         /// <returns></returns>
         private HolidaySpecification[] GetEidAlAdha(int year)
         {
-            if (year > this._hijriCalendar.MinSupportedDateTime.Year && year < this._hijriCalendar.MaxSupportedDateTime.Year)
+            // HijriAdjustment is changed below, so the calendar must not be shared between concurrent calls
+            var hijriCalendar = new HijriCalendar();
+
+            if (year > hijriCalendar.MinSupportedDateTime.Year && year < hijriCalendar.MaxSupportedDateTime.Year)
             {
-                this._hijriCalendar.HijriAdjustment = 0;
-                var startHijriYear = this._hijriCalendar.GetYear(new DateTime(year, 1, 1));
+                hijriCalendar.HijriAdjustment = 0;
+                var startHijriYear = hijriCalendar.GetYear(new DateTime(year, 1, 1));
 
                 var month = 12; //Dhu al-Hijjah
                 var items = new List<HolidaySpecification>();
 
                 for (var hijriYear = startHijriYear; hijriYear <= startHijriYear + 2; hijriYear++)
                 {
-                    if (hijriYear > this._hijriCalendar.TwoDigitYearMax)
+                    if (hijriYear > hijriCalendar.TwoDigitYearMax)
                     {
                         break;
                     }
 
                     var tentativeInfo = "";
-                    this._hijriCalendar.HijriAdjustment = 0;
+                    hijriCalendar.HijriAdjustment = 0;
                     if (_hijriAdjustments.TryGetValue((hijriYear, month), out var hirjiAdjustmentInfo))
                     {
-                        this._hijriCalendar.HijriAdjustment = hirjiAdjustmentInfo.Offset;
+                        hijriCalendar.HijriAdjustment = hirjiAdjustmentInfo.Offset;
                         if (!hirjiAdjustmentInfo.IsVerified)
                         {
                             tentativeInfo = " (Tentative Date)";
@@ -290,10 +293,10 @@ namespace Nager.Date.HolidayProviders
                         continue;
                     }
 
-                    var eidalAdhaFirstDayDate = this._hijriCalendar.ToDateTime(hijriYear, month, 10, 0, 0, 0, 0);
-                    var eidalAdhaSecondDayDate = this._hijriCalendar.ToDateTime(hijriYear, month, 11, 0, 0, 0, 0);
-                    var eidalAdhaThirdDayDate = this._hijriCalendar.ToDateTime(hijriYear, month, 12, 0, 0, 0, 0);
-                    var eidalAdhaFourthDayDate = this._hijriCalendar.ToDateTime(hijriYear, month, 13, 0, 0, 0, 0);
+                    var eidalAdhaFirstDayDate = hijriCalendar.ToDateTime(hijriYear, month, 10, 0, 0, 0, 0);
+                    var eidalAdhaSecondDayDate = hijriCalendar.ToDateTime(hijriYear, month, 11, 0, 0, 0, 0);
+                    var eidalAdhaThirdDayDate = hijriCalendar.ToDateTime(hijriYear, month, 12, 0, 0, 0, 0);
+                    var eidalAdhaFourthDayDate = hijriCalendar.ToDateTime(hijriYear, month, 13, 0, 0, 0, 0);
 
                     if (eidalAdhaFirstDayDate.Year == year)
                     {

@@ -2,6 +2,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nager.Date.Extensions;
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Nager.Date.UnitTest.Countries
 {
@@ -165,6 +166,23 @@ namespace Nager.Date.UnitTest.Countries
             var holiday = publicHolidays.First(o => o.Id.StartsWith("TR-EIDALADHA-") && o.Id.EndsWith("-01"));
 
             Assert.AreEqual(new DateTime(year, month, day), holiday.Date);
+        }
+
+        [TestMethod]
+        public void EidHolidaysAreCorrectWhenRequestedConcurrently()
+        {
+            var results = new string[20000];
+
+            Parallel.For(0, results.Length, new ParallelOptions { MaxDegreeOfParallelism = 16 }, i =>
+            {
+                var eidHolidays = HolidaySystem.GetHolidays(2026, CountryCode.TR).Where(o => o.Id.StartsWith("TR-EID"));
+                results[i] = string.Join(" ", eidHolidays.Select(o => o.Date.ToString("MM-dd")));
+            });
+
+            var distinctResults = results.Distinct().ToArray();
+
+            Assert.AreEqual(1, distinctResults.Length, string.Join(" | ", distinctResults));
+            Assert.AreEqual("03-20 03-21 03-22 05-27 05-28 05-29 05-30", distinctResults[0]);
         }
 
         [TestMethod]
