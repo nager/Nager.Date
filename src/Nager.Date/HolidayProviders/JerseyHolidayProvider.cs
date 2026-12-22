@@ -9,7 +9,8 @@ namespace Nager.Date.HolidayProviders
     /// <summary>
     /// Jersey HolidayProvider
     /// </summary>
-    internal sealed class JerseyHolidayProvider : AbstractHolidayProvider
+    internal sealed class JerseyHolidayProvider : AbstractHolidayProvider,
+        IObservedRuleSetHolidayProvider
     {
         private readonly ICatholicProvider _catholicProvider;
 
@@ -29,6 +30,12 @@ namespace Nager.Date.HolidayProviders
             var firstMondayInMay = DateHelper.FindDay(year, Month.May, DayOfWeek.Monday, Occurrence.First);
             var lastMondayInMay = DateHelper.FindLastDay(year, Month.May, DayOfWeek.Monday);
             var lastMondayInAugust = DateHelper.FindLastDay(year, Month.August, DayOfWeek.Monday);
+
+            var christmasObservedRuleSet = new ObservedRuleSet
+            {
+                Saturday = date => date.AddDays(2),
+                Sunday = date => date.AddDays(2),
+            };
 
             var holidaySpecifications = new List<HolidaySpecification>
             {
@@ -79,6 +86,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Christmas Day",
                     LocalName = "Christmas Day",
                     HolidayTypes = HolidayTypes.Public,
+                    ObservedRuleSet = christmasObservedRuleSet,
                 },
                 new HolidaySpecification
                 {
@@ -87,6 +95,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Boxing Day",
                     LocalName = "St. Stephen's Day",
                     HolidayTypes = HolidayTypes.Public,
+                    ObservedRuleSet = christmasObservedRuleSet,
                 },
                 this._catholicProvider.GoodFriday("Good Friday", year),
                 this._catholicProvider.EasterMonday("Easter Monday", year)
@@ -100,6 +109,7 @@ namespace Nager.Date.HolidayProviders
         {
             return
             [
+                "https://www.gov.je/Leisure/Events/WhatsOn/Pages/BankHolidayDates.aspx",
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Jersey"
             ];
         }
