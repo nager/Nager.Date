@@ -28,6 +28,7 @@ namespace Nager.Date.HolidayProviders
         {
             var easterSunday = this._catholicProvider.EasterSunday(year);
             var observedRuleSet = this.GetObservedRuleSet(year);
+            var novemberObservedRuleSet = this.GetNovemberObservedRuleSet(year);
 
             var holidaySpecifications = new List<HolidaySpecification>
             {
@@ -82,7 +83,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "All Souls' Day",
                     LocalName = "Día de los Difuntos, Día de Muertos",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = observedRuleSet,
+                    ObservedRuleSet = novemberObservedRuleSet,
                 },
                 new HolidaySpecification
                 {
@@ -91,7 +92,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Independence of Cuenca",
                     LocalName = "Independencia de Cuenca",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = observedRuleSet,
+                    ObservedRuleSet = novemberObservedRuleSet,
                 },
                 new HolidaySpecification
                 {
@@ -139,6 +140,25 @@ namespace Nager.Date.HolidayProviders
                 Thursday = date => date.AddDays(1),
                 Saturday = date => date.AddDays(-1),
                 Sunday = date => date.AddDays(1),
+            };
+        }
+
+        private ObservedRuleSet? GetNovemberObservedRuleSet(int year)
+        {
+            //Disposición General Primera of the same law: All Souls' Day (2 November) and Independence of Cuenca (3 November) are adjacent days
+            if (year < 2017)
+            {
+                return null;
+            }
+
+            return new DateTime(year, 11, 2).DayOfWeek switch
+            {
+                DayOfWeek.Monday or DayOfWeek.Thursday => null,
+                DayOfWeek.Tuesday => new ObservedRuleSet { Wednesday = date => date.AddDays(-2) },
+                DayOfWeek.Wednesday => new ObservedRuleSet { Wednesday = date => date.AddDays(2) },
+                DayOfWeek.Friday => new ObservedRuleSet { Saturday = date => date.AddDays(-2) },
+                DayOfWeek.Sunday => new ObservedRuleSet { Sunday = date => date.AddDays(2) },
+                _ => this.GetObservedRuleSet(year),
             };
         }
 
