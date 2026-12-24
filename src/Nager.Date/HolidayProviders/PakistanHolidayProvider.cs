@@ -196,7 +196,7 @@ namespace Nager.Date.HolidayProviders
         {
             //Eid ul-Adha starts on 10th Dhu al-Hijjah. The Federal Government announces the days off each year after the moon sighting,
             //usually three days. When the notification gave three days they are used as notified, sometimes starting
-            //the day before Eid. Extra days given in some years are not included, and in 2026 Eid ul-Fitr had two days.
+            //the day before Eid. Extra days given in some years are not included.
             //Years without a verified announcement are not calculated.
             DateTime[] holidayDates = year switch
             {
