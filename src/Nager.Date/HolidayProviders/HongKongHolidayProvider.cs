@@ -102,6 +102,7 @@ namespace Nager.Date.HolidayProviders
         {
             var goodFriday = this._catholicProvider.GoodFriday("耶穌受難節", year);
             var easterSaturday = this._catholicProvider.EasterSaturday("耶穌受難節翌日", year); //The day following Good Friday
+            var easterMonday = this._catholicProvider.EasterMonday("復活節星期一", year);
 
             var holidaySpecifications = new List<HolidaySpecification>
             {
@@ -134,7 +135,6 @@ namespace Nager.Date.HolidayProviders
                 //LunisolarCalendar .net implementation only valid are between 1901 and 2100, inclusive.
                 //https://github.com/dotnet/coreclr/blob/master/src/mscorlib/shared/System/Globalization/ChineseLunisolarCalendar.cs
 
-                var leapMonth = chineseCalendar.GetLeapMonth(year);
                 var lunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 1);
                 var secondLunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 2);
                 var thirdLunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 3);
@@ -143,11 +143,7 @@ namespace Nager.Date.HolidayProviders
                 var followingTheMidAutumnFestivalDay = chineseCalendar.ToGregorianDate(year, 8, 16);
                 var chungYeungFestivalDay = chineseCalendar.ToGregorianDate(year, 9, 9);
 
-                chingMingFestivalDate = new DateTime(year, 4, 5);
-                if (leapMonth != 4)
-                {
-                    chingMingFestivalDate = chingMingFestivalDate.Value.AddDays(-1);
-                }
+                chingMingFestivalDate = GetChingMingFestivalDate(year);
 
                 holidaySpecifications.Add(new HolidaySpecification
                 {
@@ -218,9 +214,19 @@ namespace Nager.Date.HolidayProviders
                     Sunday = date => date.AddDays(1),
                 };
 
-                if (easterSaturday.Date == chingMingFestivalDate)
+                // If the Ching Ming Festival falls on one of the Easter holidays,
+                // it moves to the next day that is not itself a holiday.
+                if (goodFriday.Date == chingMingFestivalDate)
+                {
+                    observedRuleSetChingMingFestival.Friday = date => date.AddDays(4);
+                }
+                else if (easterSaturday.Date == chingMingFestivalDate)
                 {
                     observedRuleSetChingMingFestival.Saturday = date => date.AddDays(2);
+                }
+                else if (easterMonday.Date == chingMingFestivalDate)
+                {
+                    observedRuleSetChingMingFestival.Monday = date => date.AddDays(1);
                 }
 
                 holidaySpecifications.Add(new HolidaySpecification
@@ -233,8 +239,6 @@ namespace Nager.Date.HolidayProviders
                     ObservedRuleSet = observedRuleSetChingMingFestival
                 });
             }
-
-            var easterMonday = this._catholicProvider.EasterMonday("復活節星期一", year);
 
             // The Qingming Festival falls on a fairly fixed date,
             // but Easter Sunday shifts from year to year;
@@ -255,6 +259,16 @@ namespace Nager.Date.HolidayProviders
             return [.. holidaySpecifications];
         }
 
+        /// <summary>
+        /// The Ching Ming Festival is a solar term (sun at 15° longitude) and does not depend on the lunar calendar.
+        /// It is calculated from its position in the year 1900 and the length of the tropical year,
+        /// the result matches the tables of the Hong Kong Observatory for the years 1902-2100.
+        /// </summary>
+        private static DateTime GetChingMingFestivalDate(int year)
+        {
+            return new DateTime(1900, 4, 5).AddDays(0.59 + 365.2422 * (year - 1900)).Date;
+        }
+
         /// <inheritdoc/>
         public override IEnumerable<string> GetSources()
         {
@@ -262,6 +276,7 @@ namespace Nager.Date.HolidayProviders
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Hong_Kong",
                 "https://www.gov.hk/en/about/abouthk/holiday/2026.htm",
+                "https://www.hko.gov.hk/en/gts/time/conversion.htm",
             ];
         }
     }

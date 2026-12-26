@@ -327,15 +327,24 @@ namespace Nager.Date.UnitTest.Countries
         #region Solar term based public holidays
 
         [TestMethod]
+        [DataRow(2006, 2006, 4, 5)]
+        [DataRow(2007, 2007, 4, 5)]
         [DataRow(2008, 2008, 4, 4)]
         [DataRow(2009, 2009, 4, 4)]
+        [DataRow(2010, 2010, 4, 6)] //The day following Ching Ming Festival, which falls on Easter Monday
+        [DataRow(2011, 2011, 4, 5)]
         [DataRow(2012, 2012, 4, 4)]
         [DataRow(2013, 2013, 4, 4)]
+        [DataRow(2014, 2014, 4, 5)]
         [DataRow(2015, 2015, 4, 6)] //The day following Ching Ming Festival
         [DataRow(2016, 2016, 4, 4)]
         [DataRow(2017, 2017, 4, 4)]
+        [DataRow(2018, 2018, 4, 5)]
+        [DataRow(2019, 2019, 4, 5)]
         [DataRow(2020, 2020, 4, 4)]
         [DataRow(2021, 2021, 4, 5)] //The day following Ching Ming Festival
+        [DataRow(2022, 2022, 4, 5)]
+        [DataRow(2023, 2023, 4, 5)]
         [DataRow(2024, 2024, 4, 4)]
         [DataRow(2025, 2025, 4, 4)]
         [DataRow(2026, 2026, 4, 6)] //The day following Ching Ming Festival
@@ -343,6 +352,48 @@ namespace Nager.Date.UnitTest.Countries
         public void TestChingMingFestival(int year, int observedYear, int month, int day)
         {
             this.AssertObservedDate(year, "CHINGMINGFESTIVAL-01", observedYear, month, day);
+        }
+
+        //Dates from the Gregorian-Lunar Calendar Conversion Tables of the Hong Kong Observatory
+        //https://www.hko.gov.hk/en/gts/time/conversion.htm
+        [TestMethod]
+        [DataRow(1902, 6)]
+        [DataRow(1943, 6)] //Last year on 6 April
+        [DataRow(1944, 5)]
+        [DataRow(1975, 5)]
+        [DataRow(1976, 4)] //First year on 4 April
+        [DataRow(2015, 5)]
+        [DataRow(2021, 4)]
+        [DataRow(2026, 5)]
+        [DataRow(2027, 5)]
+        [DataRow(2028, 4)]
+        [DataRow(2030, 5)]
+        [DataRow(2071, 5)]
+        [DataRow(2072, 4)]
+        [DataRow(2099, 4)]
+        [DataRow(2100, 5)] //Not a leap year
+        public void TestChingMingFestivalDate(int year, int day)
+        {
+            var holiday = HolidaySystem.GetHolidays(year, CountryCode.HK).Single(o => o.Id.EndsWith("CHINGMINGFESTIVAL-01"));
+
+            Assert.AreEqual(new DateTime(year, 4, day), holiday.Date);
+        }
+
+        [TestMethod]
+        [DataRow(2010, 4, 6)] //Falls on Easter Monday
+        [DataRow(2026, 4, 6)] //Falls on Easter Sunday
+        [DataRow(2037, 4, 6)] //Falls on the day following Good Friday
+        [DataRow(2042, 4, 8)] //Falls on Good Friday
+        public void TestChingMingFestivalAndEasterOnDifferentDays(int year, int month, int day)
+        {
+            this.AssertObservedDate(year, "CHINGMINGFESTIVAL-01", year, month, day);
+
+            var observedDates = HolidaySystem.GetHolidays(year, CountryCode.HK)
+                .Where(o => o.ObservedDate.Month is 3 or 4)
+                .Select(o => o.ObservedDate)
+                .ToArray();
+
+            CollectionAssert.AllItemsAreUnique(observedDates);
         }
 
         #endregion
@@ -410,6 +461,7 @@ namespace Nager.Date.UnitTest.Countries
         [DataRow(2007, 2007, 4, 9)]
         [DataRow(2008, 2008, 3, 24)]
         [DataRow(2009, 2009, 4, 13)]
+        [DataRow(2010, 2010, 4, 5)]
         [DataRow(2011, 2011, 4, 25)]
         [DataRow(2012, 2012, 4, 9)]
         [DataRow(2013, 2013, 4, 1)]
