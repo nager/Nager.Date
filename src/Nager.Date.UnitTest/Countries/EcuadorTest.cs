@@ -30,5 +30,23 @@ namespace Nager.Date.UnitTest.Countries
         {
             this.AssertObservedDate(year, "CHRISTMASDAY-01", observedYear, month, day);
         }
+
+        [TestMethod]
+        [DataRow(2022, "ALLSOULSDAY-01", 4)]
+        [DataRow(2022, "INDEPENDENCECUENCA-01", 3)]
+        [DataRow(2023, "ALLSOULSDAY-01", 2)]
+        [DataRow(2023, "INDEPENDENCECUENCA-01", 3)]
+        [DataRow(2025, "ALLSOULSDAY-01", 4)]
+        [DataRow(2025, "INDEPENDENCECUENCA-01", 3)]
+        [DataRow(2026, "ALLSOULSDAY-01", 2)]
+        [DataRow(2026, "INDEPENDENCECUENCA-01", 3)]
+        [DataRow(2027, "ALLSOULSDAY-01", 2)]
+        [DataRow(2027, "INDEPENDENCECUENCA-01", 1)]
+        [DataRow(2029, "ALLSOULSDAY-01", 2)]
+        [DataRow(2029, "INDEPENDENCECUENCA-01", 1)]
+        public void TestNovemberHolidays(int year, string id, int observedDay)
+        {
+            this.AssertObservedDate(year, id, year, 11, observedDay);
+        }
     }
 }
