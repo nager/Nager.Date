@@ -179,6 +179,7 @@ namespace Nager.Date
                 { CountryCode.PT, new Lazy<IHolidayProvider>(() => new PortugalHolidayProvider(_catholicProvider))},
                 { CountryCode.PW, new Lazy<IHolidayProvider>(() => new PalauHolidayProvider())},
                 { CountryCode.PY, new Lazy<IHolidayProvider>(() => new ParaguayHolidayProvider(_catholicProvider))},
+                { CountryCode.RE, new Lazy<IHolidayProvider>(() => new ReunionHolidayProvider(_catholicProvider))},
                 { CountryCode.RO, new Lazy<IHolidayProvider>(() => new RomaniaHolidayProvider(_orthodoxProvider))},
                 { CountryCode.RS, new Lazy<IHolidayProvider>(() => new SerbiaHolidayProvider(_orthodoxProvider))},
                 { CountryCode.RU, new Lazy<IHolidayProvider>(() => new RussiaHolidayProvider())},
