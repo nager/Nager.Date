@@ -37,6 +37,7 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1991, 1991, 3, 21)] //First year as a day off, PF-143
         [DataRow(2020, 2020, 3, 21)] //Saturday, no substitute day before the Labour Code of 2022
         [DataRow(2021, 2021, 3, 21)] //Sunday, no substitute day before the Labour Code of 2022
         [DataRow(2022, 2022, 3, 21)]
@@ -48,6 +49,14 @@ namespace Nager.Date.UnitTest.Countries
         public void TestNowruz(int year, int observedYear, int month, int day)
         {
             this.AssertObservedDate(year, "NOWRUZ-01", observedYear, month, day);
+        }
+
+        [TestMethod]
+        [DataRow(1980)]
+        [DataRow(1990)]
+        public void TestNowruzNotBefore1991(int year)
+        {
+            this.AssertNoHoliday(year, "NOWRUZ-01");
         }
 
         [TestMethod]
@@ -148,6 +157,20 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2006, 2006, 10, 23)]
+        [DataRow(2007, 2007, 10, 13)] //Saturday, no substitute day before the Labour Code of 2022
+        [DataRow(2008, 2008, 10, 1)] //The same day as Teachers' Day
+        [DataRow(2009, 2009, 9, 21)]
+        [DataRow(2010, 2010, 9, 10)]
+        [DataRow(2011, 2011, 8, 31)]
+        [DataRow(2012, 2012, 8, 19)] //Sunday, the resolution also made 20.08.2012 a day off
+        [DataRow(2013, 2013, 8, 9)]
+        [DataRow(2014, 2014, 7, 28)]
+        [DataRow(2015, 2015, 7, 18)] //Saturday, no substitute day before the Labour Code of 2022
+        [DataRow(2016, 2016, 7, 6)]
+        [DataRow(2017, 2017, 6, 26)]
+        [DataRow(2018, 2018, 6, 15)]
+        [DataRow(2019, 2019, 6, 5)]
         [DataRow(2020, 2020, 5, 24)] //Sunday, no substitute day before the Labour Code of 2022
         [DataRow(2021, 2021, 5, 13)]
         [DataRow(2022, 2022, 5, 2)]
@@ -161,6 +184,20 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2006, 2006, 12, 30)] //Saturday, no substitute day before the Labour Code of 2022
+        [DataRow(2007, 2007, 12, 19)]
+        [DataRow(2008, 2008, 12, 8)] //The same day as Constitution Day
+        [DataRow(2009, 2009, 11, 27)]
+        [DataRow(2010, 2010, 11, 16)]
+        [DataRow(2011, 2011, 11, 6)] //Sunday, no substitute day before the Labour Code of 2022
+        [DataRow(2012, 2012, 10, 26)]
+        [DataRow(2013, 2013, 10, 15)]
+        [DataRow(2014, 2014, 10, 4)] //Saturday, no substitute day before the Labour Code of 2022
+        [DataRow(2015, 2015, 9, 24)]
+        [DataRow(2016, 2016, 9, 12)]
+        [DataRow(2017, 2017, 9, 1)] //The same day as Independence Day
+        [DataRow(2018, 2018, 8, 21)]
+        [DataRow(2019, 2019, 8, 11)] //Sunday, no substitute day before the Labour Code of 2022
         [DataRow(2020, 2020, 7, 31)]
         [DataRow(2021, 2021, 7, 20)]
         [DataRow(2022, 2022, 7, 9)] //Saturday, no substitute day before the Labour Code of 2022
@@ -174,7 +211,17 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
-        [DataRow(2019)]
+        [DataRow(2008, "EIDALFITR-01", "TEACHERSDAY-01", 10, 1)]
+        [DataRow(2008, "EIDALADHA-01", "CONSTITUTIONDAY-01", 12, 8)]
+        [DataRow(2017, "EIDALADHA-01", "INDEPENDENCEDAY-01", 9, 1)]
+        public void TestEidOnTheSameDayAsAnotherHoliday(int year, string eidId, string otherId, int month, int day)
+        {
+            this.AssertObservedDate(year, eidId, year, month, day);
+            this.AssertObservedDate(year, otherId, year, month, day);
+        }
+
+        [TestMethod]
+        [DataRow(2005)]
         [DataRow(2027)]
         public void TestEidWithoutPublishedDate(int year)
         {

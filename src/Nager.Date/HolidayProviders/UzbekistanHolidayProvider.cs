@@ -42,18 +42,10 @@ namespace Nager.Date.HolidayProviders
                     HolidayTypes = HolidayTypes.Public,
                     ObservedRuleSet = GetObservedRuleSet(new DateTime(year, 3, 8)),
                 },
-                new HolidaySpecification
-                {
-                    Id = "NOWRUZ-01",
-                    Date = new DateTime(year, 3, 21),
-                    EnglishName = "Nowruz",
-                    LocalName = "Navroʻz bayrami",
-                    HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = GetObservedRuleSet(new DateTime(year, 3, 21)),
-                },
                 this.DayOfRemembranceAndHonour(year),
             };
 
+            holidaySpecifications.AddIfNotNull(this.Nowruz(year));
             holidaySpecifications.AddIfNotNull(this.IndependenceDay(year));
             holidaySpecifications.AddIfNotNull(this.TeachersDay(year));
             holidaySpecifications.AddIfNotNull(this.ConstitutionDay(year));
@@ -78,6 +70,25 @@ namespace Nager.Date.HolidayProviders
             {
                 Saturday = date => date.AddDays(2),
                 Sunday = date => date.AddDays(1),
+            };
+        }
+
+        private HolidaySpecification? Nowruz(int year)
+        {
+            //Declared a day off by Decree No. PF-143 of 12.02.1991, first observed as a day off in 1991
+            if (year < 1991)
+            {
+                return null;
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "NOWRUZ-01",
+                Date = new DateTime(year, 3, 21),
+                EnglishName = "Nowruz",
+                LocalName = "Navroʻz bayrami",
+                HolidayTypes = HolidayTypes.Public,
+                ObservedRuleSet = GetObservedRuleSet(new DateTime(year, 3, 21)),
             };
         }
 
@@ -165,6 +176,20 @@ namespace Nager.Date.HolidayProviders
             //years without a verified resolution are not calculated.
             DateTime? date = year switch
             {
+                2006 => new DateTime(2006, 10, 23), //PQ-495
+                2007 => new DateTime(2007, 10, 13), //PQ-707
+                2008 => new DateTime(2008, 10, 1), //PQ-967
+                2009 => new DateTime(2009, 9, 21), //PQ-1191
+                2010 => new DateTime(2010, 9, 10), //PQ-1400
+                2011 => new DateTime(2011, 8, 31), //Resolution of 25.08.2011, published by UzA
+                2012 => new DateTime(2012, 8, 19), //Resolution of 16.08.2012, published by UzA, it also made 20.08.2012 a day off
+                2013 => new DateTime(2013, 8, 9), //PQ-2021
+                2014 => new DateTime(2014, 7, 28), //Resolution of 23.07.2014, published by UzA
+                2015 => new DateTime(2015, 7, 18), //Resolution of 14.07.2015, published by UzA
+                2016 => new DateTime(2016, 7, 6), //PQ-2556
+                2017 => new DateTime(2017, 6, 26), //PQ-3073
+                2018 => new DateTime(2018, 6, 15), //PQ-3781
+                2019 => new DateTime(2019, 6, 5), //PQ-4349
                 2020 => new DateTime(2020, 5, 24), //PQ-4721
                 2021 => new DateTime(2021, 5, 13), //PQ-5110
                 2022 => new DateTime(2022, 5, 2), //PQ-231
@@ -198,6 +223,20 @@ namespace Nager.Date.HolidayProviders
             //years without a verified resolution are not calculated.
             DateTime? date = year switch
             {
+                2006 => new DateTime(2006, 12, 30), //PQ-537
+                2007 => new DateTime(2007, 12, 19), //PQ-745
+                2008 => new DateTime(2008, 12, 8), //PQ-1011
+                2009 => new DateTime(2009, 11, 27), //PQ-1230
+                2010 => new DateTime(2010, 11, 16), //PQ-1431
+                2011 => new DateTime(2011, 11, 6), //Resolution of 31.10.2011, published by UzA
+                2012 => new DateTime(2012, 10, 26), //PQ-1834
+                2013 => new DateTime(2013, 10, 15), //PQ-2046
+                2014 => new DateTime(2014, 10, 4), //PQ-2238
+                2015 => new DateTime(2015, 9, 24), //Resolution of 18.09.2015, published by UzA
+                2016 => new DateTime(2016, 9, 12), //PQ-2582
+                2017 => new DateTime(2017, 9, 1), //PQ-3241
+                2018 => new DateTime(2018, 8, 21), //PF-5512
+                2019 => new DateTime(2019, 8, 11), //PQ-4413
                 2020 => new DateTime(2020, 7, 31), //PQ-4788
                 2021 => new DateTime(2021, 7, 20), //PQ-5182
                 2022 => new DateTime(2022, 7, 9), //PQ-304
@@ -234,8 +273,37 @@ namespace Nager.Date.HolidayProviders
                 "https://lex.uz/docs/-142859", //Labour Code of 21.12.1995, Article 131, in force until 29.04.2023
                 "https://lex.uz/docs/102240", //Law No. 669-XII of 03.07.1992 on public holidays
                 "https://lex.uz/ru/docs/20740", //Law No. 724-XII of 08.12.1992, Constitution Day
+                "https://lex.uz/uz/docs/225326", //Decree No. PF-143 of 12.02.1991, Nowruz a day off
                 "https://lex.uz/ru/docs/-6704048", //PF-213, moved days off 2024
                 "https://lex.uz/ru/docs/-7938920", //PF-257, moved days off 2026
+                "https://lex.uz/uz/docs/2349178", //PQ-495, Eid al-Fitr 2006
+                "https://lex.uz/uz/docs/2349154", //PQ-537, Eid al-Adha 2006
+                "https://lex.uz/uz/docs/2352731", //PQ-707, Eid al-Fitr 2007
+                "https://lex.uz/uz/docs/2354725", //PQ-745, Eid al-Adha 2007
+                "https://lex.uz/uz/docs/1445067", //PQ-967, Eid al-Fitr 2008
+                "https://lex.uz/uz/docs/1411498", //PQ-1011, Eid al-Adha 2008
+                "https://lex.uz/uz/docs/1535942", //PQ-1191, Eid al-Fitr 2009
+                "https://lex.uz/uz/docs/1550227", //PQ-1230, Eid al-Adha 2009
+                "https://lex.uz/uz/docs/1707969", //PQ-1400, Eid al-Fitr 2010
+                "https://lex.uz/uz/docs/1723248", //PQ-1431, Eid al-Adha 2010
+                "https://uza.uz/posts/110482", //Resolution of 25.08.2011, Eid al-Fitr 2011 (UzA)
+                "https://uza.uz/posts/110490", //Resolution of 31.10.2011, Eid al-Adha 2011 (UzA)
+                "https://uza.uz/posts/110535", //Resolution of 16.08.2012, Eid al-Fitr 2012 (UzA)
+                "https://lex.uz/uz/docs/2357738", //PQ-1834, Eid al-Adha 2012
+                "https://lex.uz/uz/docs/2219963", //PQ-2021, Eid al-Fitr 2013
+                "https://lex.uz/uz/docs/2247919", //PQ-2046, Eid al-Adha 2013
+                "https://uza.uz/posts/110615", //Resolution of 23.07.2014, Eid al-Fitr 2014 (UzA)
+                "https://lex.uz/uz/docs/2525571", //PQ-2238, Eid al-Adha 2014
+                "https://uza.uz/posts/110677", //Resolution of 14.07.2015, Eid al-Fitr 2015 (UzA)
+                "https://uza.uz/posts/110685", //Resolution of 18.09.2015, Eid al-Adha 2015 (UzA)
+                "https://lex.uz/uz/docs/3187801", //PQ-2556, Eid al-Fitr 2016
+                "https://lex.uz/uz/docs/3132004", //PQ-2582, Eid al-Adha 2016
+                "https://lex.uz/uz/docs/3238672", //PQ-3073, Eid al-Fitr 2017
+                "https://lex.uz/uz/docs/3319108", //PQ-3241, Eid al-Adha 2017
+                "https://lex.uz/uz/docs/3777357", //PQ-3781, Eid al-Fitr 2018
+                "https://lex.uz/uz/docs/3865569", //PF-5512, Eid al-Adha 2018
+                "https://lex.uz/uz/docs/4358658", //PQ-4349, Eid al-Fitr 2019
+                "https://lex.uz/uz/docs/4460093", //PQ-4413, Eid al-Adha 2019
                 "https://lex.uz/uz/docs/4819096", //PQ-4721, Eid al-Fitr 2020
                 "https://lex.uz/uz/docs/4910250", //PQ-4788, Eid al-Adha 2020
                 "https://lex.uz/uz/docs/5416179", //PQ-5110, Eid al-Fitr 2021
