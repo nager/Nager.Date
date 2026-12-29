@@ -46,26 +46,10 @@ namespace Nager.Date.HolidayProviders
                 },
                 new HolidaySpecification
                 {
-                    Id = "UNIONDAY-01",
-                    Date = new DateTime(year, 1, 24),
-                    EnglishName = "Union Day/Small Union",
-                    LocalName = "Unirea Principatelor Române/Mica Unire",
-                    HolidayTypes = HolidayTypes.Public,
-                },
-                new HolidaySpecification
-                {
                     Id = "LABOURDAY-01",
                     Date = new DateTime(year, 5, 1),
                     EnglishName = "Labour Day",
                     LocalName = "Ziua Muncii",
-                    HolidayTypes = HolidayTypes.Public,
-                },
-                new HolidaySpecification
-                {
-                    Id = "CHILDRENSDAY-01",
-                    Date = new DateTime(year, 6, 1),
-                    EnglishName = "Children's Day",
-                    LocalName = "Ziua Copilului",
                     HolidayTypes = HolidayTypes.Public,
                 },
                 new HolidaySpecification
@@ -117,6 +101,8 @@ namespace Nager.Date.HolidayProviders
             holidaySpecifications.AddIfNotNull(this.GoodFriday(year));
             holidaySpecifications.AddIfNotNull(this.Epiphany(year));
             holidaySpecifications.AddIfNotNull(this.SaintJohnTheBaptist(year));
+            holidaySpecifications.AddIfNotNull(this.UnionDay(year));
+            holidaySpecifications.AddIfNotNull(this.ChildrensDay(year));
 
             return holidaySpecifications;
         }
@@ -165,12 +151,50 @@ namespace Nager.Date.HolidayProviders
             return null;
         }
 
+        private HolidaySpecification? UnionDay(int year)
+        {
+            // Public holiday since Law No. 176 of 7 October 2016
+            if (year >= 2017)
+            {
+                return new HolidaySpecification
+                {
+                    Id = "UNIONDAY-01",
+                    Date = new DateTime(year, 1, 24),
+                    EnglishName = "Union Day/Small Union",
+                    LocalName = "Unirea Principatelor Române/Mica Unire",
+                    HolidayTypes = HolidayTypes.Public,
+                };
+            }
+
+            return null;
+        }
+
+        private HolidaySpecification? ChildrensDay(int year)
+        {
+            // Public holiday since Law No. 220 of 17 November 2016
+            if (year >= 2017)
+            {
+                return new HolidaySpecification
+                {
+                    Id = "CHILDRENSDAY-01",
+                    Date = new DateTime(year, 6, 1),
+                    EnglishName = "Children's Day",
+                    LocalName = "Ziua Copilului",
+                    HolidayTypes = HolidayTypes.Public,
+                };
+            }
+
+            return null;
+        }
+
         /// <inheritdoc/>
         public override IEnumerable<string> GetSources()
         {
             return
             [
-                "https://en.wikipedia.org/wiki/Public_holidays_in_Romania"
+                "https://en.wikipedia.org/wiki/Public_holidays_in_Romania",
+                "https://legislatie.just.ro/Public/DetaliiDocumentAfis/182520",
+                "https://legislatie.just.ro/Public/DetaliiDocumentAfis/183741"
             ];
         }
     }

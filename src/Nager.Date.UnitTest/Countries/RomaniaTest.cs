@@ -123,6 +123,18 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2016, 1, 24, false)]
+        [DataRow(2016, 6, 1, false)]
+        [DataRow(2017, 1, 24, true)]
+        [DataRow(2017, 6, 1, true)]
+        public void UnionDayAndChildrensDayArePublicHolidaysSince2017(int year, int month, int day, bool expectedIsPublicHoliday)
+        {
+            var date = new DateTime(year, month, day);
+            var isPublicHoliday = HolidaySystem.IsPublicHoliday(date, CountryCode.RO);
+            Assert.AreEqual(expectedIsPublicHoliday, isPublicHoliday);
+        }
+
+        [TestMethod]
         [DataRow(2018, 10, 8, false)]
         [DataRow(2018, 10, 9, false)]
         [DataRow(2018, 10, 10, false)]
