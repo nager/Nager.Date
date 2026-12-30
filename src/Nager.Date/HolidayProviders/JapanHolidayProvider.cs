@@ -323,6 +323,13 @@ namespace Nager.Date.HolidayProviders
                 EnglishName = "Vernal Equinox Day",
                 LocalName = "春分の日",
                 HolidayTypes = HolidayTypes.Public,
+                // National Holidays Act, Art. 3(2), effective 12 April 1973 (Act No. 10).
+                // The first eligible spring was 1974. Cabinet Office dates run through 2027.
+                ObservedRuleSet = year switch
+                {
+                    >= 1974 and <= 2027 => new ObservedRuleSet { Sunday = date => date.AddDays(1) },
+                    _ => null
+                },
             };
         }
 
@@ -367,6 +374,9 @@ namespace Nager.Date.HolidayProviders
         {
             return
             [
+                "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/07119730412010.htm",
+                "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+                "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv",
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Japan",
                 "https://en.wikipedia.org/wiki/Golden_Week_(Japan)",
                 "https://www.boj.or.jp/en/about/outline/holi.htm/",

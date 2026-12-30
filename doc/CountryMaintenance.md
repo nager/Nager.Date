@@ -139,7 +139,7 @@ Countries where data is already missing:
 | Italy | IT | 2016-04-18 | 2026-06-22 ([#1034](https://github.com/nager/Nager.Date/pull/1034)) | No |
 | Ivory Coast | CI | 2026-07-06 | 2026-07-06 ([#1068](https://github.com/nager/Nager.Date/pull/1068)) | No ⚠ |
 | Jamaica | JM | 2017-11-04 | 2026-11-30 ([#1228](https://github.com/nager/Nager.Date/pull/1228)) | No |
-| Japan | JP | 2018-03-05 | 2026-04-22 ([#965](https://github.com/nager/Nager.Date/pull/965)) | Verify – Equinoxes calculated until 2099, officially announced yearly |
+| Japan | JP | 2018-03-05 | 2026-12-30 ([#1255](https://github.com/nager/Nager.Date/pull/1255)) | Verify – Equinoxes calculated until 2099, officially announced yearly. Extend spring substitute coverage after 2027 |
 | Jersey | JE | 2017-10-09 | 2025-03-05 ([#772](https://github.com/nager/Nager.Date/pull/772)) | No |
 | Kazakhstan | KZ | 2024-03-17 | 2024-03-19 | No ⚠ |
 | Kenya | KE | 2025-10-15 | 2025-10-15 ([#893](https://github.com/nager/Nager.Date/pull/893)) | No |
