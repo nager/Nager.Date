@@ -227,14 +227,16 @@ namespace Nager.Date.HolidayProviders
             lunarNewYearHoliday.Add(("LUNARNEWYEAR-05", lunarNewYearDay.AddDays(2), "Lunar New Year", "春節"));
 
             // Days of the Lunar New Year holiday on a Saturday or Sunday are observed on
-            // the working days after the holiday (since 2015)
+            // the working days after the holiday since 2003, earlier than the other holidays (2015):
+            // Regulations on the Two-Day Weekend of Civil Servants (公務人員週休二日實施辦法), Art. 3,
+            // and the government office calendar of 2003
             var nextWorkingDay = lunarNewYearHoliday.Last().Date.AddDays(1);
 
             var holidaySpecifications = new List<HolidaySpecification>();
             foreach (var day in lunarNewYearHoliday)
             {
                 var observedDate = day.Date;
-                if (year >= 2015 && this.IsWeekend(day.Date))
+                if (year >= 2003 && this.IsWeekend(day.Date))
                 {
                     while (this.IsWeekend(nextWorkingDay))
                     {
@@ -402,7 +404,9 @@ namespace Nager.Date.HolidayProviders
             [
                 "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020095", // Commemoration Days and Holidays Implementation Act (since 2025-05-28)
                 "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020033", // Regulations on the Implementation of Memorial Days and Holidays (repealed 2025-06-06)
-                "https://data.gov.tw/dataset/14718", // Government office calendars of the DGPA
+                "https://ppg.ly.gov.tw/ppg/download/agenda/02/pdf/07/07/11/LCEWA01_070711_00054.pdf", // Regulations on the Two-Day Weekend of Civil Servants, Art. 3
+                "https://data.gov.tw/dataset/14718", // Government office calendars of the DGPA (since 2017)
+                "https://www.dgpa.gov.tw/informationlist?uid=30", // Government office calendars of the DGPA (since 1998)
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Taiwan"
             ];
         }

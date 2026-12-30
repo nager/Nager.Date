@@ -7,7 +7,7 @@ namespace Nager.Date.UnitTest.Countries
 {
     /// <summary>
     /// Expected days off from the government office calendars of the DGPA,
-    /// https://data.gov.tw/dataset/14718
+    /// https://data.gov.tw/dataset/14718 and, before 2017, https://www.dgpa.gov.tw/informationlist?uid=30
     /// </summary>
     [TestClass]
     public class TaiwanTest
@@ -44,6 +44,10 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2000, new[] { "2000-02-04", "2000-02-05", "2000-02-06", "2000-02-07" })] // Saturday and Sunday, before the rule
+        [DataRow(2003, new[] { "2003-01-31", "2003-02-03", "2003-02-04", "2003-02-05" })] // Saturday and Sunday
+        [DataRow(2012, new[] { "2012-01-23", "2012-01-24", "2012-01-25", "2012-01-26" })] // Lunar New Year's Eve on Sunday
+        [DataRow(2014, new[] { "2014-01-30", "2014-01-31", "2014-02-03", "2014-02-04" })] // Saturday and Sunday
         [DataRow(2018, new[] { "2018-02-15", "2018-02-16", "2018-02-19", "2018-02-20" })]
         [DataRow(2023, new[] { "2023-01-23", "2023-01-24", "2023-01-25", "2023-01-26" })]
         [DataRow(2025, new[] { "2025-01-28", "2025-01-29", "2025-01-30", "2025-01-31" })]
