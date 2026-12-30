@@ -103,7 +103,29 @@ namespace Nager.Date.HolidayProviders
                 holidaySpecifications.AddIfNotNull(this._catholicProvider.GoodFriday("Nagypéntek", year));
             }
 
+            holidaySpecifications.AddIfNotNull(this.ChristmasEve(year));
+
             return holidaySpecifications;
+        }
+
+        private HolidaySpecification? ChristmasEve(int year)
+        {
+            // 2026. évi LXXII. törvény (promulgated 2026-11-13, in force 2026-11-14) amends Mt. 102. § (1):
+            // December 24 becomes a public holiday (munkaszüneti nap). Before, it was only a bridge rest day
+            // that had to be worked off on another day.
+            if (year < 2026)
+            {
+                return null;
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "CHRISTMASEVE-01",
+                Date = new DateTime(year, 12, 24),
+                EnglishName = "Christmas Eve",
+                LocalName = "Szenteste",
+                HolidayTypes = HolidayTypes.Public,
+            };
         }
 
         /// <inheritdoc/>
@@ -112,6 +134,8 @@ namespace Nager.Date.HolidayProviders
             return
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Hungary",
+                "https://njt.jog.gov.hu/jogszabaly/2026-72-00-00", // 2026 Christmas Eve
+                "https://njt.jog.gov.hu/jogszabaly/2012-1-00-00", // Mt. 102. § (1)
             ];
         }
     }

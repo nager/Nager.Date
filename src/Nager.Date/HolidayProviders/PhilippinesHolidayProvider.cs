@@ -218,8 +218,7 @@ namespace Nager.Date.HolidayProviders
             var chineseCalendar = new ChineseLunisolarCalendar();
             if (year > chineseCalendar.MinSupportedDateTime.Year && year < chineseCalendar.MaxSupportedDateTime.Year)
             {
-                var leapMonth = chineseCalendar.GetLeapMonth(year);
-                var lunarNewYearDay = chineseCalendar.ToDateTime(year, this.MoveMonth(1, leapMonth), 1, 0, 0, 0, 0);
+                var lunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 1);
 
                 return new HolidaySpecification
                 {
@@ -232,21 +231,6 @@ namespace Nager.Date.HolidayProviders
             }
 
             return null;
-        }
-
-        private int MoveMonth(int month, int leapMonth)
-        {
-            if (leapMonth == 0)
-            {
-                return month;
-            }
-
-            if (leapMonth < month)
-            {
-                return ++month;
-            }
-
-            return month;
         }
 
         /// <inheritdoc/>

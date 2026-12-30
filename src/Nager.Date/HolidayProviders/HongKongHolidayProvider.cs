@@ -1,8 +1,10 @@
+using Nager.Date.Extensions;
 using Nager.Date.Models;
 using Nager.Date.ReligiousProviders;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 
 namespace Nager.Date.HolidayProviders
 {
@@ -32,7 +34,36 @@ namespace Nager.Date.HolidayProviders
                 Sunday = date => date.AddDays(1)
             };
 
-            var easterSunday = this._catholicProvider.EasterSunday(year);
+            //Since 1999, Christmas Day on a Sunday is substituted by the second weekday after Christmas Day,
+            //the first weekday after Christmas Day is itself a general holiday
+            var christmasDayObservedRuleSet = new ObservedRuleSet
+            {
+                Sunday = date => date.AddDays(year >= 1999 ? 2 : 1)
+            };
+
+            //Since 1999, if two general holidays fall on the same day, the next following day
+            //that is not itself a general holiday (every Sunday is one) is observed additionally
+            var sameDayObservedRuleSet = new ObservedRuleSet
+            {
+                Monday = date => date.AddDays(1),
+                Tuesday = date => date.AddDays(1),
+                Wednesday = date => date.AddDays(1),
+                Thursday = date => date.AddDays(1),
+                Friday = date => date.AddDays(1),
+                Saturday = date => date.AddDays(2),
+                Sunday = date => date.AddDays(2)
+            };
+
+            var chineseLunisolarHolidaysAndCatholic = this.GetChineseLunisolarHolidaysAndCatholic(year);
+
+            ObservedRuleSet GetObservedRuleSet(DateTime date)
+            {
+                var isSameDay = year >= 1999 && chineseLunisolarHolidaysAndCatholic.Any(holiday => holiday.Date == date);
+                return isSameDay ? sameDayObservedRuleSet : observedRuleSet;
+            }
+
+            var labourDay = new DateTime(year, 5, 1);
+            var nationalDay = new DateTime(year, 10, 1);
 
             var holidaySpecifications = new List<HolidaySpecification>
             {
@@ -48,11 +79,11 @@ namespace Nager.Date.HolidayProviders
                 new HolidaySpecification
                 {
                     Id = "LABOURDAY-01",
-                    Date = new DateTime(year, 5, 1),
+                    Date = labourDay,
                     EnglishName = "Labour Day",
                     LocalName = "勞動節",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = observedRuleSet
+                    ObservedRuleSet = GetObservedRuleSet(labourDay)
                 },
                 new HolidaySpecification
                 {
@@ -66,11 +97,11 @@ namespace Nager.Date.HolidayProviders
                 new HolidaySpecification
                 {
                     Id = "NATIONALDAY-01",
-                    Date = new DateTime(year, 10, 1),
+                    Date = nationalDay,
                     EnglishName = "National Day",
                     LocalName = "中華人民共和國國慶日",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = observedRuleSet
+                    ObservedRuleSet = GetObservedRuleSet(nationalDay)
                 },
                 new HolidaySpecification
                 {
@@ -79,7 +110,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Christmas Day",
                     LocalName = "聖誕節",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = observedRuleSet
+                    ObservedRuleSet = christmasDayObservedRuleSet
                 },
                 new HolidaySpecification
                 {
@@ -92,15 +123,48 @@ namespace Nager.Date.HolidayProviders
                 }
             };
 
-            holidaySpecifications.AddRange(this.GetChineseLunisolarHolidaysAndCatholic(year));
+            holidaySpecifications.AddIfNotNull(this.SpecialHoliday(year));
+            holidaySpecifications.AddRange(chineseLunisolarHolidaysAndCatholic);
 
             return holidaySpecifications;
+        }
+
+        private HolidaySpecification? SpecialHoliday(int year)
+        {
+            switch (year)
+            {
+                //Appointed as a measure against year 2000 problems, L.N. 191 of 1999
+                case 1999:
+                    return new HolidaySpecification
+                    {
+                        Id = "SPECIALHOLIDAY-01",
+                        Date = new DateTime(1999, 12, 31),
+                        EnglishName = "Additional general holiday",
+                        LocalName = "增補公眾假期",
+                        HolidayTypes = HolidayTypes.Public
+                    };
+
+                //Special Holiday (3 September 2015) Ordinance, Ordinance No. 9 of 2015
+                case 2015:
+                    return new HolidaySpecification
+                    {
+                        Id = "SPECIALHOLIDAY-01",
+                        Date = new DateTime(2015, 9, 3),
+                        EnglishName = "The 70th anniversary day of the victory of the Chinese people's war of resistance against Japanese aggression",
+                        LocalName = "中國人民抗日戰爭勝利70周年紀念日",
+                        HolidayTypes = HolidayTypes.Public
+                    };
+
+                default:
+                    return null;
+            }
         }
 
         private HolidaySpecification[] GetChineseLunisolarHolidaysAndCatholic(int year)
         {
             var goodFriday = this._catholicProvider.GoodFriday("耶穌受難節", year);
             var easterSaturday = this._catholicProvider.EasterSaturday("耶穌受難節翌日", year); //The day following Good Friday
+            var easterMonday = this._catholicProvider.EasterMonday("復活節星期一", year);
 
             var holidaySpecifications = new List<HolidaySpecification>
             {
@@ -133,19 +197,28 @@ namespace Nager.Date.HolidayProviders
                 //LunisolarCalendar .net implementation only valid are between 1901 and 2100, inclusive.
                 //https://github.com/dotnet/coreclr/blob/master/src/mscorlib/shared/System/Globalization/ChineseLunisolarCalendar.cs
 
-                var leapMonth = chineseCalendar.GetLeapMonth(year);
-                var lunarNewYearDay = chineseCalendar.ToDateTime(year, this.MoveMonth(1, leapMonth), 1, 0, 0, 0, 0);
-                var secondLunarNewYearDay = chineseCalendar.ToDateTime(year, this.MoveMonth(1, leapMonth), 2, 0, 0, 0, 0);
-                var thirdLunarNewYearDay = chineseCalendar.ToDateTime(year, this.MoveMonth(1, leapMonth), 3, 0, 0, 0, 0);
-                var buddhasBirthdayDay = chineseCalendar.ToDateTime(year, this.MoveMonth(4, leapMonth), 8, 0, 0, 0, 0);
-                var dragonBoatFestivalDay = chineseCalendar.ToDateTime(year, this.MoveMonth(5, leapMonth), 5, 0, 0, 0, 0);
-                var followingTheMidAutumnFestivalDay = chineseCalendar.ToDateTime(year, this.MoveMonth(8, leapMonth), 16, 0, 0, 0, 0);
-                var chungYeungFestivalDay = chineseCalendar.ToDateTime(year, this.MoveMonth(9, leapMonth), 9, 0, 0, 0, 0);
+                var lunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 1);
+                var secondLunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 2);
+                var thirdLunarNewYearDay = chineseCalendar.ToGregorianDate(year, 1, 3);
+                var buddhasBirthdayDay = chineseCalendar.ToGregorianDate(year, 4, 8);
+                var dragonBoatFestivalDay = chineseCalendar.ToGregorianDate(year, 5, 5);
+                var followingTheMidAutumnFestivalDay = chineseCalendar.ToGregorianDate(year, 8, 16);
+                var chungYeungFestivalDay = chineseCalendar.ToGregorianDate(year, 9, 9);
 
-                chingMingFestivalDate = new DateTime(year, 4, 5);
-                if (leapMonth != 4)
+                chingMingFestivalDate = GetChingMingFestivalDate(year);
+
+                var observedRuleSetLunarNewYear = observedRuleSet1;
+                var observedRuleSetMidAutumnFestival = observedRuleSet1;
+
+                //From 1999 to 2011, a Sunday was substituted by the day preceding Lunar New Year's Day
+                //and by the day of the Mid-Autumn Festival. Ordinance No. 23 of 2011 changed this to
+                //the fourth day of Lunar New Year and the second day following the Mid-Autumn Festival.
+                if (year is >= 1999 and <= 2011)
                 {
-                    chingMingFestivalDate = chingMingFestivalDate.Value.AddDays(-1);
+                    observedRuleSetLunarNewYear = new ObservedRuleSet { Sunday = date => lunarNewYearDay.AddDays(-1) };
+                    observedRuleSet2 = observedRuleSetLunarNewYear;
+                    observedRuleSet3 = observedRuleSetLunarNewYear;
+                    observedRuleSetMidAutumnFestival = new ObservedRuleSet { Sunday = date => date.AddDays(-1) };
                 }
 
                 holidaySpecifications.Add(new HolidaySpecification
@@ -155,7 +228,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Lunar New Year",
                     LocalName = "農曆年初一",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = observedRuleSet1
+                    ObservedRuleSet = observedRuleSetLunarNewYear
                 });
                 holidaySpecifications.Add(new HolidaySpecification
                 {
@@ -200,7 +273,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Day following the Mid-Autumn Festival",
                     LocalName = "中秋節翌日",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = observedRuleSet1
+                    ObservedRuleSet = observedRuleSetMidAutumnFestival
                 });
                 holidaySpecifications.Add(new HolidaySpecification
                 {
@@ -217,9 +290,27 @@ namespace Nager.Date.HolidayProviders
                     Sunday = date => date.AddDays(1),
                 };
 
-                if (easterSaturday.Date == chingMingFestivalDate)
+                // If two general holidays fall on the same day, the next following day that is not itself
+                // a general holiday is observed as an additional general holiday. For Good Friday,
+                // the day following Good Friday and Easter Monday this is always the Tuesday after Easter.
+                // The rule was added by the Holidays (Amendment) Bill 1998 and is applied from 1999 onwards,
+                // before that the general holidays were set by yearly orders (e.g. General Holidays Order 1980).
+                if (year >= 1999)
                 {
-                    observedRuleSetChingMingFestival.Saturday = date => date.AddDays(2);
+                    var tuesdayAfterEaster = easterMonday.Date.AddDays(1);
+
+                    if (chingMingFestivalDate == goodFriday.Date)
+                    {
+                        observedRuleSetChingMingFestival.Friday = date => tuesdayAfterEaster;
+                    }
+                    else if (chingMingFestivalDate == easterSaturday.Date)
+                    {
+                        observedRuleSetChingMingFestival.Saturday = date => tuesdayAfterEaster;
+                    }
+                    else if (chingMingFestivalDate == easterMonday.Date)
+                    {
+                        observedRuleSetChingMingFestival.Monday = date => tuesdayAfterEaster;
+                    }
                 }
 
                 holidaySpecifications.Add(new HolidaySpecification
@@ -233,17 +324,9 @@ namespace Nager.Date.HolidayProviders
                 });
             }
 
-            var easterMonday = this._catholicProvider.EasterMonday("復活節星期一", year);
-
-            // The Qingming Festival falls on a fairly fixed date,
-            // but Easter Sunday shifts from year to year;
-            // if the Qingming Festival takes place on the same weekend,
-            // the holidays must be adjusted.
-            if (chingMingFestivalDate.HasValue &&
-                (
-                    easterSaturday.Date == chingMingFestivalDate ||
-                    chingMingFestivalDate.Value.DayOfWeek == DayOfWeek.Sunday && chingMingFestivalDate.Value.Date.AddDays(1) == easterMonday.Date)
-                )
+            // If the Ching Ming Festival falls on Easter Sunday, the day following it is Easter Monday,
+            // the day following Easter Monday is then observed as an additional general holiday.
+            if (chingMingFestivalDate.HasValue && chingMingFestivalDate.Value.AddDays(1) == easterMonday.Date)
             {
                 //The day following Easter Monday / 復活節星期一翌日
                 easterMonday.ObservedRuleSet = new ObservedRuleSet { Monday = date => date.AddDays(1) };
@@ -254,19 +337,14 @@ namespace Nager.Date.HolidayProviders
             return [.. holidaySpecifications];
         }
 
-        private int MoveMonth(int month, int leapMonth)
+        /// <summary>
+        /// The Ching Ming Festival is a solar term (sun at 15° longitude) and does not depend on the lunar calendar.
+        /// It is calculated from its position in the year 1900 and the length of the tropical year,
+        /// the result matches the tables of the Hong Kong Observatory for the years 1902-2100.
+        /// </summary>
+        private static DateTime GetChingMingFestivalDate(int year)
         {
-            if (leapMonth == 0)
-            {
-                return month;
-            }
-
-            if (leapMonth < month)
-            {
-                return ++month;
-            }
-
-            return month;
+            return new DateTime(1900, 4, 5).AddDays(0.59 + 365.2422 * (year - 1900)).Date;
         }
 
         /// <inheritdoc/>
@@ -276,6 +354,11 @@ namespace Nager.Date.HolidayProviders
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Hong_Kong",
                 "https://www.gov.hk/en/about/abouthk/holiday/2026.htm",
+                "https://www.hko.gov.hk/en/gts/time/conversion.htm", //Date of the Ching Ming Festival 1901-2100
+                "https://www.legco.gov.hk/yr98-99/english/bills/c044_e.htm", //Holidays (Amendment) Bill 1998, general holidays and substitution rules from 1999
+                "https://www.legco.gov.hk/yr99-00/english/subleg/negative/ln191-e.pdf", //1999, additional general holiday on 31 December
+                "https://www.legco.gov.hk/yr14-15/english/ord/ord009-2015-e.pdf", //2015, special holiday on 3 September
+                "https://www.legco.gov.hk/yr11-12/english/ord/ord023-11-e.pdf", //Ordinance No. 23 of 2011, Lunar New Year and Mid-Autumn Festival on a Sunday
             ];
         }
     }

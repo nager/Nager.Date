@@ -11,6 +11,11 @@ namespace Nager.Date.HolidayProviders
     internal sealed class DominicanRepublicHolidayProvider : AbstractHolidayProvider,
         IObservedRuleSetHolidayProvider
     {
+        /// <summary>
+        /// Law 139-97 was published in the Gaceta Oficial No. 9957 of 25 June 1997 and came into force on 27 June 1997
+        /// </summary>
+        private static readonly DateTime _law13997EffectiveDate = new DateTime(1997, 6, 27);
+
         private readonly ICatholicProvider _catholicProvider;
 
         /// <summary>
@@ -26,7 +31,7 @@ namespace Nager.Date.HolidayProviders
         /// <inheritdoc/>
         protected override IEnumerable<HolidaySpecification> GetHolidaySpecifications(int year)
         {
-            // Law 139-97: holidays on Tuesday/Wednesday move to the preceding Monday,
+            // Law 139-97 Art. 1: holidays on Tuesday/Wednesday move to the preceding Monday,
             // holidays on Thursday/Friday move to the following Monday
             var law13997RuleSet = new ObservedRuleSet
             {
@@ -36,7 +41,7 @@ namespace Nager.Date.HolidayProviders
                 Friday = date => date.AddDays(3),
             };
 
-            // Labour Day additionally moves to Monday if it falls on a Sunday
+            // Law 139-97 Art. 4 Párrafo: Labour Day additionally moves to Monday if it falls on a Sunday
             var labourDayRuleSet = new ObservedRuleSet
             {
                 Tuesday = date => date.AddDays(-1),
@@ -63,7 +68,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Day of Kings",
                     LocalName = "Día de Reyes",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = law13997RuleSet,
+                    ObservedRuleSet = GetLaw13997ObservedRuleSet(new DateTime(year, 1, 6), law13997RuleSet),
                 },
                 new HolidaySpecification
                 {
@@ -80,7 +85,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Duarte's Birthday",
                     LocalName = "Día del Natalicio de Juan Pablo Duarte",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = law13997RuleSet,
+                    ObservedRuleSet = GetLaw13997ObservedRuleSet(new DateTime(year, 1, 26), law13997RuleSet),
                 },
                 new HolidaySpecification
                 {
@@ -97,22 +102,15 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Labour Day",
                     LocalName = "Día del Trabajador",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = labourDayRuleSet,
+                    ObservedRuleSet = GetLaw13997ObservedRuleSet(new DateTime(year, 5, 1), labourDayRuleSet),
                 },
-                new HolidaySpecification
-                {
-                    Id = "RESTORATIONDAY-01",
-                    Date = new DateTime(year, 8, 16),
-                    EnglishName = "Restoration Day",
-                    LocalName = "Día de la Restauración Dominicana",
-                    HolidayTypes = HolidayTypes.Public,
-                },
+                this.RestorationDay(year, law13997RuleSet),
                 new HolidaySpecification
                 {
                     Id = "OURLADYOFMERCY-01",
                     Date = new DateTime(year, 9, 24),
                     EnglishName = "Our Lady of Mercy",
-                    LocalName = "Nuestra Senora de las Mercedes",
+                    LocalName = "Día de Nuestra Señora de las Mercedes",
                     HolidayTypes = HolidayTypes.Public,
                 },
                 new HolidaySpecification
@@ -122,7 +120,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Constitution Day",
                     LocalName = "Día de la Constitución",
                     HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = law13997RuleSet,
+                    ObservedRuleSet = GetLaw13997ObservedRuleSet(new DateTime(year, 11, 6), law13997RuleSet),
                 },
                 new HolidaySpecification
                 {
@@ -132,11 +130,52 @@ namespace Nager.Date.HolidayProviders
                     LocalName = "Navidad",
                     HolidayTypes = HolidayTypes.Public,
                 },
-                this._catholicProvider.GoodFriday("Good Friday", year),
+                this._catholicProvider.GoodFriday("Viernes Santo", year),
                 this._catholicProvider.CorpusChristi("Corpus Christi", year)
             };
 
             return holidaySpecifications;
+        }
+
+        private HolidaySpecification RestorationDay(int year, ObservedRuleSet law13997RuleSet)
+        {
+            var date = new DateTime(year, 8, 16);
+
+            // Law 139-97 Art. 2 and 4 also moved 16 August, except when it coincides with the start of a
+            // constitutional period (inauguration of the president in 2000 and 2004).
+            // The Supreme Court (Suprema Corte de Justicia) declared the move of 16 August unconstitutional
+            // on 20 February 2008, since then it is always observed on 16 August.
+            ObservedRuleSet? observedRuleSet = null;
+            if (year < 2008 && year is not (2000 or 2004))
+            {
+                observedRuleSet = GetLaw13997ObservedRuleSet(date, law13997RuleSet);
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "RESTORATIONDAY-01",
+                Date = date,
+                EnglishName = "Restoration Day",
+                LocalName = "Día de la Restauración Dominicana",
+                HolidayTypes = HolidayTypes.Public,
+                ObservedRuleSet = observedRuleSet,
+            };
+        }
+
+        /// <summary>
+        /// Holidays before Law 139-97 came into force were not moved
+        /// </summary>
+        /// <param name="date">The date of the holiday</param>
+        /// <param name="observedRuleSet">The observed rule set of Law 139-97</param>
+        /// <returns>The observed rule set, or null if the law was not yet in force</returns>
+        private static ObservedRuleSet? GetLaw13997ObservedRuleSet(DateTime date, ObservedRuleSet observedRuleSet)
+        {
+            if (date < _law13997EffectiveDate)
+            {
+                return null;
+            }
+
+            return observedRuleSet;
         }
 
         /// <inheritdoc/>
@@ -145,6 +184,9 @@ namespace Nager.Date.HolidayProviders
             return
             [
                 "https://www.mt.gob.do",
+                "https://docs.republica-dominicana.justia.com/nacionales/leyes/ley-139-97.pdf", //Law 139-97
+                "https://poderjudicial.gob.do/wp-content/uploads/2022/07/Principales-sentencias-2008-tomo-I.pdf", //Supreme Court ruling of 20 February 2008 about 16 August
+                "https://mt.gob.do/ministerio-de-trabajo-informa-dias-feriados-correspondientes-al-ano-2027/",
                 "https://mt.gob.do/ministerio-de-trabajo-informa-dias-feriados-correspondientes-al-ano-2026/",
                 "https://mt.gob.do/ministerio-de-trabajo-informa-dias-feriados-correspondientes-al-ano-2025/",
                 "https://presidencia.gob.do/noticias/ministerio-de-trabajo-informa-dias-feriados-correspondientes-al-ano-2024",
