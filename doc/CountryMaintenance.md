@@ -12,7 +12,7 @@ in substance, and whether its data has to be maintained manually year by year.
 | **Yes** | 11 | Provider contains year-specific date tables that must be extended every year |
 | Verify | 5 | Dates are pre-calculated for future years, but the official dates are confirmed yearly |
 | Events | 6 | Elections or special holidays are added individually when they are decreed |
-| No | 189 | Holidays are fully rule-based |
+| No | 190 | Holidays are fully rule-based |
 | ⚠ | 35 | Known gap: Islamic and/or lunar calendar holidays are not implemented (see `TODO` in the provider) |
 
 Countries where data is already missing:
@@ -225,6 +225,7 @@ Countries where data is already missing:
 | Sweden | SE | 2017-01-05 | 2026-12-11 ([#1235](https://github.com/nager/Nager.Date/pull/1235)) | No |
 | Switzerland | CH | 2014-08-15 | 2024-12-09 ([#732](https://github.com/nager/Nager.Date/pull/732)) | No |
 | Syria | SY | 2026-07-15 | 2026-07-15 ([#1109](https://github.com/nager/Nager.Date/pull/1109)) | No ⚠ |
+| Taiwan | TW | 2026-12-30 | 2026-12-30 ([#1218](https://github.com/nager/Nager.Date/pull/1218)) | No |
 | Tanzania | TZ | 2026-07-10 | 2026-07-10 ([#1086](https://github.com/nager/Nager.Date/pull/1086)) | No |
 | Togo | TG | 2026-07-03 | 2026-07-03 ([#1063](https://github.com/nager/Nager.Date/pull/1063)) | No ⚠ |
 | Tokelau | TK | 2026-07-16 | 2026-07-16 ([#1113](https://github.com/nager/Nager.Date/pull/1113)) | No |
