@@ -29,6 +29,7 @@ namespace Nager.Date.HolidayProviders
         {
             var easterSunday = this._catholicProvider.EasterSunday(year);
 
+            // Law 27,399, Article 6
             var mondayObservedRuleSet = new ObservedRuleSet
             {
                 Tuesday = date => date.AddDays(-1),
@@ -129,15 +130,7 @@ namespace Nager.Date.HolidayProviders
                     HolidayTypes = HolidayTypes.Public,
                     ObservedRuleSet = mondayObservedRuleSet
                 },
-                new HolidaySpecification
-                {
-                    Id = "RESPECTFORCULTURALDIVERSITY-01",
-                    Date = new DateTime(year, 10, 12),
-                    EnglishName = "Day of Respect for Cultural Diversity",
-                    LocalName = "Día del Respeto a la Diversidad Cultural",
-                    HolidayTypes = HolidayTypes.Public,
-                    ObservedRuleSet = mondayObservedRuleSet
-                },
+                this.DayOfRespectForCulturalDiversity(year, mondayObservedRuleSet),
                 new HolidaySpecification
                 {
                     Id = "NATIONALSOVEREIGNTYDAY-01",
@@ -169,6 +162,26 @@ namespace Nager.Date.HolidayProviders
             return holidaySpecifications;
         }
 
+        private HolidaySpecification DayOfRespectForCulturalDiversity(int year, ObservedRuleSet mondayObservedRuleSet)
+        {
+            // Resolution 139/2025, Article 1, moved only the 2025 holiday to Friday, October 10.
+            var observedRuleSet = year switch
+            {
+                2025 => new ObservedRuleSet { Sunday = _ => new DateTime(2025, 10, 10) },
+                _ => mondayObservedRuleSet
+            };
+
+            return new HolidaySpecification
+            {
+                Id = "RESPECTFORCULTURALDIVERSITY-01",
+                Date = new DateTime(year, 10, 12),
+                EnglishName = "Day of Respect for Cultural Diversity",
+                LocalName = "Día del Respeto a la Diversidad Cultural",
+                HolidayTypes = HolidayTypes.Public,
+                ObservedRuleSet = observedRuleSet
+            };
+        }
+
         /// <inheritdoc/>
         public override IEnumerable<string> GetSources()
         {
@@ -176,6 +189,7 @@ namespace Nager.Date.HolidayProviders
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Argentina",
                 "https://www.argentina.gob.ar/normativa/nacional/ley-27399-281835/texto",
+                "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-139-2025-417061/texto",
                 "https://www.argentina.gob.ar/normativa/nacional/decreto-52-2017-271094/texto",
                 "https://www.argentina.gob.ar/normativa/nacional/decreto-1584-2010-174389/actualizacion"
             ];

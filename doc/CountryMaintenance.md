@@ -1,6 +1,6 @@
 # Country Maintenance Overview
 
-Status: 2026-12-28
+Status: 2027-01-01
 
 This overview lists every country supported by Nager.Date, when it was added, when its holiday provider was last changed
 in substance, and whether its data has to be maintained manually year by year.
@@ -11,8 +11,8 @@ in substance, and whether its data has to be maintained manually year by year.
 |---|---|---|
 | **Yes** | 11 | Provider contains year-specific date tables that must be extended every year |
 | Verify | 5 | Dates are pre-calculated for future years, but the official dates are confirmed yearly |
-| Events | 6 | Elections or special holidays are added individually when they are decreed |
-| No | 189 | Holidays are fully rule-based |
+| Events | 7 | Elections or special holidays are added individually when they are decreed |
+| No | 188 | Holidays are fully rule-based |
 | ⚠ | 35 | Known gap: Islamic and/or lunar calendar holidays are not implemented (see `TODO` in the provider) |
 
 Countries where data is already missing:
@@ -47,7 +47,7 @@ Countries where data is already missing:
 | Anguilla | AI | 2026-06-15 | 2026-07-08 | No |
 | Antarctica | AQ | 2024-10-18 | 2026-06-23 | No |
 | Antigua And Barbuda | AG | 2026-06-21 | 2026-07-08 | No |
-| Argentina | AR | 2017-09-11 | 2025-04-16 ([#788](https://github.com/nager/Nager.Date/pull/788)) | No |
+| Argentina | AR | 2017-09-11 | 2027-01-01 ([#1257](https://github.com/nager/Nager.Date/pull/1257)) | Events – one-off moves of weekend holidays by government resolution |
 | Armenia | AM | 2024-03-17 | 2024-03-17 ([#616](https://github.com/nager/Nager.Date/pull/616)) | No |
 | Aruba | AW | 2026-06-16 | 2026-06-16 ([#1012](https://github.com/nager/Nager.Date/pull/1012)) | No |
 | Australia | AU | 2017-05-18 | 2026-07-08 | **Yes** – AFL Grand Final Friday (VIC) only until 2026 → **2027 missing** |
